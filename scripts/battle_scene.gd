@@ -64,6 +64,7 @@ var possible_note_positions := []
 var note_pos_i := 0
 @onready var battle_divider_path:String = "res://nodes/battle_divider.tscn"
 var dividers := []
+var cursor_tween:Tween
 
 func _ready():
 	$TextureRect3.texture = null
@@ -352,6 +353,9 @@ func new_bar():
 	start_bar()
 
 func start_bar():
+	if cursor_tween and cursor_tween.is_running():
+		cursor_tween.kill()
+
 	possible_note_positions.clear()
 
 	for i in dividers:
@@ -361,37 +365,54 @@ func start_bar():
 	var i = note_timer.player_index
 	var div_c := 1
 
-	print("========== NEW BAR ==========")
-	print("Player index: ", i)
-	print("Enemy index: ", note_timer.e_attack_index)
-	print("Player notes remaining: ", player_notes.slice(i))
-	print("Enemy notes: ", enemy_attack_notes)
-
 	while (
 		i < player_notes.size()
 		and note_timer.e_attack_index < enemy_attack_notes.size()
 		and player_notes[i] < enemy_attack_notes[note_timer.e_attack_index]
 	):
-		print("Found note: ", player_notes[i])
 		div_c += 1
 		i += 1
 
-	print("Final div_c: ", div_c)
-
 	for j in range(div_c):
-		var progress := float(j) / float(div_c)
+		var progress := float(j) / float(maxi(div_c - 1, 1))
 		possible_note_positions.append(
 			cursor_init_pos.lerp(cursor_final_pos, progress)
 		)
 		spawn_divider(possible_note_positions[j] - Vector2(4, 0))
 
 	note_pos_i = 0
-	cursor_inst.position = possible_note_positions[note_pos_i]
+	cursor_inst.position = possible_note_positions[0]
 	
 func on_note():
-	print(possible_note_positions)
+	if note_pos_i + 1 >= possible_note_positions.size():
+		return
+
+	if cursor_tween and cursor_tween.is_running():
+		cursor_tween.kill()
+
 	note_pos_i += 1
-	cursor_inst.position = possible_note_positions[note_pos_i]
+
+	var duration: float
+
+	if note_pos_i == possible_note_positions.size() - 1:
+		duration = (
+			enemy_attack_notes[note_timer.e_attack_index]
+			- player_notes[note_timer.player_index]
+		)
+	else:
+		duration = (
+			player_notes[note_timer.player_index + 1]
+			- player_notes[note_timer.player_index]
+		)
+
+	cursor_tween = get_tree().create_tween()
+	cursor_tween.tween_property(
+		cursor_inst,
+		"position",
+		possible_note_positions[note_pos_i],
+		duration
+	).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+
 	player_done = false
 	player_blocking = false
 

@@ -306,7 +306,7 @@ func extract_notes():
 func spawn_hit_marker(label_text:String, m_pos: Vector2 = Vector2.ZERO):
 	var temp_marker : HitMarker = hit_marker.instantiate()
 	temp_marker.text = label_text
-	temp_marker.position = m_pos + Vector2(0, -10)
+	temp_marker.position = m_pos + Vector2(-25, -8)
 	$Control.add_child(temp_marker)
 
 func show_shield_icon(shield_up:bool):
@@ -358,8 +358,8 @@ func start_bar():
 
 	possible_note_positions.clear()
 
-	for i in dividers:
-		i.queue_free()
+	#for i in dividers:
+		#i.queue_free()
 	dividers.clear()
 
 	var i = note_timer.player_index
@@ -389,6 +389,9 @@ func on_note():
 
 	if cursor_tween and cursor_tween.is_running():
 		cursor_tween.kill()
+	if !player_done:
+		spawn_hit_marker("Miss",possible_note_positions[note_pos_i])	
+	dividers[note_pos_i].queue_free()
 
 	note_pos_i += 1
 

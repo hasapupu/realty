@@ -154,21 +154,6 @@ mouse_force_pass_scroll_events = false
 mouse_default_cursor_shape = 8
 script = ExtResource("1_3431j")
 
-[node name="EnemyPos" type="Control" parent="."]
-z_index = 5
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = 42.0
-offset_top = -75.0
-offset_right = 42.0
-offset_bottom = -75.0
-grow_horizontal = 2
-grow_vertical = 2
-
 [node name="NinePatchRect" type="NinePatchRect" parent="."]
 z_index = 5
 layout_mode = 1
@@ -222,6 +207,21 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 1)
 
+[node name="EnemyPos" type="Control" parent="ColorRect"]
+z_index = 5
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -16.5
+offset_top = -23.0
+offset_right = -16.5
+offset_bottom = -23.0
+grow_horizontal = 2
+grow_vertical = 2
+
 [node name="RhythmNotifier" type="Node" parent="." node_paths=PackedStringArray("audio_stream_player")]
 script = ExtResource("4_elstw")
 bpm = 178.0
@@ -272,6 +272,7 @@ offset_bottom = 159.0
 color = Color(0.262932, 0.262932, 0.262932, 1)
 
 [node name="ColorRect4" type="ColorRect" parent="Control"]
+visible = false
 z_index = 10
 layout_mode = 0
 offset_left = 23.3031

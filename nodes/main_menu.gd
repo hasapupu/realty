@@ -34,7 +34,7 @@ func _process(_delta):
 		curr_butt_i += 1
 		SoundManager.play_sound(load("res://audio/sfx/menu sfx.wav"))
 	if Input.is_action_just_pressed("ui_accept"):
-		print(butts[curr_butt_i].text)
+		#print(butts[curr_butt_i].text)
 		match butts[curr_butt_i].text:
 			">Quit":
 				get_tree().quit()

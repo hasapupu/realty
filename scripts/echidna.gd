@@ -23,7 +23,7 @@ func test():
 	if test_points < 3:
 		bs.enemy_terminal.queue_write("Test dialogue 1.")
 		bs.enemy_terminal.queue_write("Test dialogue 2.")
-		bs.switch_panel(["Fight","Skill","Item","Block"])
+		bs.reset_panel()
 	else:
 		spared.emit()
 		

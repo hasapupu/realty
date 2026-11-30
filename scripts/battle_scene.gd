@@ -65,6 +65,8 @@ var note_pos_i := 0
 @onready var battle_divider_path:String = "res://nodes/battle_divider.tscn"
 var dividers := []
 var cursor_tween:Tween
+var final_note := false
+var extra_block := false
 
 func _ready():
 	$TextureRect3.texture = null
@@ -78,7 +80,7 @@ func _ready():
 	#fadeout_node.self_modulate.a = 0
 	await get_tree().create_timer(intro_timeout_length).timeout
 	enemy.bs = self
-	$EnemyPos.add_child(enemy)
+	$ColorRect/EnemyPos.add_child(enemy)
 	SoundManager.play_sound(load("res://audio/sfx/add_sound (1).wav"),"sfx")
 	await get_tree().create_timer(intro_timeout_length).timeout
 	audio.stream = load(enemy.enemy_music_path)
@@ -144,7 +146,7 @@ func switch_panel(new_butts:Array):
 	switch_selection(0)
 
 func reset_panel():
-	switch_panel(["Block","Skill","Item","Fight"])
+	switch_panel(["Fight","Skill","Item","Block"])
 
 func switch_selection(value:int):
 	for i:BattleButt in but_list:
@@ -168,51 +170,68 @@ func _process(delta):
 	if player_done == false:
 		if Input.is_action_just_pressed("ui_left"):
 			player_done = true
-			SoundManager.play_sound(load(button_sfx_path))
-			switch_selection(selected_i - 1)
-			spawn_hit_marker(but_list[selected_i].get_text(),cursor_inst.position)
-			#print(cursor.position.distance_to(cursor_final_pos))
+			if final_note:
+				player_blocking = true
+				SoundManager.play_sound(load(button_sfx_path))
+				switch_selection(selected_i - 1)
+				spawn_hit_marker(but_list[selected_i].get_text(),cursor_inst.position)
+				#print(cursor.position.distance_to(cursor_final_pos))
+			else :
+				damage_player(1,1)
+				spawn_hit_marker("Miss",cursor_inst.position)
 		elif Input.is_action_just_pressed("ui_right"):
 			player_done = true
-			SoundManager.play_sound(load(button_sfx_path))
-			switch_selection(selected_i + 1)
-			spawn_hit_marker(but_list[selected_i].get_text(), cursor_inst.position)
+			if final_note:	
+				player_blocking = true
+				SoundManager.play_sound(load(button_sfx_path))
+				switch_selection(selected_i + 1)
+				spawn_hit_marker(but_list[selected_i].get_text(), cursor_inst.position)
+			else:
+				damage_player(1,1)
+				spawn_hit_marker("Miss",cursor_inst.position)
 		elif Input.is_action_just_pressed("ui_accept"):
 			player_done = true
 			if !player_attacking:
-				spawn_hit_marker(but_list[selected_i].get_text(), cursor_inst.position)
-				if def_responses.has(but_list[selected_i].get_text().to_lower()):
-					SoundManager.play_sound(load(button_sfx_path))
-					(def_responses[but_list[selected_i].get_text().to_lower()] as Callable).call()
-				elif enemy.p_act_dict.has(but_list[selected_i].get_text().to_lower()):
-						#print("process")
-					SoundManager.play_sound(load(button_sfx_path))
-					(enemy.p_act_dict[but_list[selected_i].get_text().to_lower()] as Callable).call()
+				if final_note:
+					player_blocking = true
+					spawn_hit_marker(but_list[selected_i].get_text(), cursor_inst.position)
+					if def_responses.has(but_list[selected_i].get_text().to_lower()):
+						SoundManager.play_sound(load(button_sfx_path))
+						(def_responses[but_list[selected_i].get_text().to_lower()] as Callable).call()
+					elif enemy.p_act_dict.has(but_list[selected_i].get_text().to_lower()):
+							#print("process")
+						SoundManager.play_sound(load(button_sfx_path))
+						(enemy.p_act_dict[but_list[selected_i].get_text().to_lower()] as Callable).call()
+				else:
+					spawn_hit_marker("Miss", cursor_inst.position)
+					damage_player(1,1)
 			else:
 				player_attacking = false
 				damage_enemy(170)
 				spawn_hit_marker(str(int(170)), enemy_pos) #HARDCODED MAGIC NUMBERS YAAAAAYYYYY
 				reset_panel()
 
-
 func fight():
 	switch_panel([enemy.enemy_name])
-	
+
 func attack():
 	hint_terminal.text = "* Time your attack!"
 	#print("a")
 	(but_list[selected_i] as BattleButt).set_selected(false)
 	player_attacking = true
-	
+
 func block():
-	player_blocking = true
+	extra_block = true
 	reset_panel()
 	
 func damage_player(bullshit:int = 1, amount:int = 100):
 	#print("amount")
 	SoundManager.play_sound(load("res://audio/sfx/player_hit.wav"))
 	cs.camera_shake()
-	if player_blocking:
+	if extra_block:
+		extra_block = false
+		show_shield_icon(true)
+	elif player_blocking:
 		player_blocking = false
 		show_shield_icon(player_blocking)
 		return
@@ -327,13 +346,13 @@ func play_attack_blink():
 func play_attack_anim():
 	var a_shields_def_pos := []
 	for i:NinePatchRect in attack_shields:
-		i.position.y = $EnemyPos.position.y
+		i.position.y = $ColorRect/EnemyPos.position.y
 		a_shields_def_pos.append(Vector2(i.position.x,i.position.y))
 	var as_tween = get_tree().create_tween()
 	as_tween.set_loops(1)
 	as_tween.set_parallel(true)
 	for i:NinePatchRect in attack_shields:
-		as_tween.tween_property(i,"position",$EnemyPos.position - Vector2(i.pivot_offset.x,0),.2)
+		as_tween.tween_property(i,"position",$ColorRect/EnemyPos.position - Vector2(i.pivot_offset.x,0),.2)
 	as_tween.play()
 	await as_tween.finished
 	#print("fin")
@@ -389,15 +408,14 @@ func on_note():
 
 	if cursor_tween and cursor_tween.is_running():
 		cursor_tween.kill()
-	if !player_done:
-		spawn_hit_marker("Miss",possible_note_positions[note_pos_i])	
+		
 	dividers[note_pos_i].queue_free()
-
+	
 	note_pos_i += 1
 
 	var duration: float
-
-	if note_pos_i == possible_note_positions.size() - 1:
+	final_note = note_pos_i == possible_note_positions.size() - 1
+	if final_note:
 		duration = (
 			enemy_attack_notes[note_timer.e_attack_index]
 			- player_notes[note_timer.player_index]

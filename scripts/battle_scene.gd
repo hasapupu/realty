@@ -91,7 +91,6 @@ func _ready():
 	start_qte()
 	input_rate = enemy.input_rate
 	difficulty = enemy.difficulty
-	succes_zone.size.x = difficulty
 	def_responses[enemy.enemy_name.to_lower()] = attack
 	hint_dict[enemy.enemy_name.to_lower()] = "Pick target"
 	player_hp_bar.max_value = player_max_hp
@@ -398,7 +397,10 @@ func start_bar():
 			cursor_init_pos.lerp(cursor_final_pos, progress)
 		)
 		spawn_divider(possible_note_positions[j] - Vector2(4, 0))
-
+	succes_zone.size.x = (
+		possible_note_positions[possible_note_positions.size() - 2].x
+		- cursor_final_pos.x
+	)
 	note_pos_i = 0
 	cursor_inst.position = possible_note_positions[0]
 	

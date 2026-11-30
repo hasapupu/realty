@@ -272,7 +272,6 @@ offset_bottom = 159.0
 color = Color(0.262932, 0.262932, 0.262932, 1)
 
 [node name="ColorRect4" type="ColorRect" parent="Control"]
-visible = false
 z_index = 10
 layout_mode = 0
 offset_left = 23.3031

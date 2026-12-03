@@ -56,7 +56,6 @@ var button_sfx_path := "res://audio/sfx/menu sfx.wav"
 @onready var hit_marker_parent : Control = $HitMarkerParent
 @onready var cs : BattleShaker = get_parent()
 @onready var shield_marker : TextureRect = $Control2/Label2/TextureRect
-var enemy_pos = Vector2(100,30) #magic number bc I hate UI coords
 @onready var attack_shields := [$TextureRect,$TextureRect2]
 @onready var enemy_attack_vfx_anim : AnimationPlayer = $TextureRect3/vfx_anim
 var player_done:= false
@@ -67,6 +66,9 @@ var dividers := []
 var cursor_tween:Tween
 var final_note := false
 var extra_block := false
+var in_conversation := false
+@export var hitstop_amount:int = 3
+@onready var hit_rect_path = "res://nodes/hit_rect.tscn"
 
 func _ready():
 	$TextureRect3.texture = null
@@ -123,7 +125,7 @@ func _ready():
 	note_timer.player_note.connect(on_note)
 	start_bar()
 	note_timer.start()
-	enemy_terminal.queue_write("* (" + enemy.enemy_name + [" showed up!", " appeared!"," attacks!" ].pick_random() + ")")
+	write("* (" + enemy.enemy_name + [" showed up!", " appeared!"," attacks!" ].pick_random() + ")")
 	reset_panel()
 	audio.play()
 	#enemy_terminal.queue_write("Test dialogue.")
@@ -169,27 +171,33 @@ func _process(delta):
 	if player_done == false:
 		if Input.is_action_just_pressed("ui_left"):
 			player_done = true
+			spawn_hit_rect(cursor_inst.global_position)
 			if final_note:
+				
 				player_blocking = true
 				SoundManager.play_sound(load(button_sfx_path))
 				switch_selection(selected_i - 1)
 				spawn_hit_marker(but_list[selected_i].get_text(),cursor_inst.position)
+				hitstop(hitstop_amount)
 				#print(cursor.position.distance_to(cursor_final_pos))
 			else :
 				damage_player(1,1)
 				spawn_hit_marker("Miss",cursor_inst.position)
 		elif Input.is_action_just_pressed("ui_right"):
 			player_done = true
+			spawn_hit_rect(cursor_inst.global_position)
 			if final_note:	
 				player_blocking = true
 				SoundManager.play_sound(load(button_sfx_path))
 				switch_selection(selected_i + 1)
 				spawn_hit_marker(but_list[selected_i].get_text(), cursor_inst.position)
+				hitstop(hitstop_amount)
 			else:
 				damage_player(1,1)
 				spawn_hit_marker("Miss",cursor_inst.position)
 		elif Input.is_action_just_pressed("ui_accept"):
 			player_done = true
+			spawn_hit_rect(cursor_inst.global_position)
 			if !player_attacking:
 				if final_note:
 					player_blocking = true
@@ -201,13 +209,15 @@ func _process(delta):
 							#print("process")
 						SoundManager.play_sound(load(button_sfx_path))
 						(enemy.p_act_dict[but_list[selected_i].get_text().to_lower()] as Callable).call()
+					hitstop(hitstop_amount)
 				else:
 					spawn_hit_marker("Miss", cursor_inst.position)
 					damage_player(1,1)
 			else:
 				player_attacking = false
-				damage_enemy(170)
-				spawn_hit_marker(str(int(170)), enemy_pos) #HARDCODED MAGIC NUMBERS YAAAAAYYYYY
+				var damage_amount = 170/(note_timer.time_left-enemy_attack_notes[note_timer.e_attack_index])
+				damage_enemy(damage_amount)
+				spawn_hit_marker(str(int(damage_amount)), enemy.sprite.global_position) #HARDCODED MAGIC NUMBERS YAAAAAYYYYY
 				reset_panel()
 
 func fight():
@@ -226,15 +236,16 @@ func block():
 func damage_player(bullshit:int = 1, amount:int = 100):
 	#print("amount")
 	SoundManager.play_sound(load("res://audio/sfx/player_hit.wav"))
-	cs.camera_shake()
-	if extra_block:
-		extra_block = false
-		show_shield_icon(true)
-	elif player_blocking:
+	
+
+	if player_blocking:
 		player_blocking = false
-		show_shield_icon(player_blocking)
-		return
+	elif extra_block:
+		extra_block = false
+		show_shield_icon(false)
+		cs.camera_shake()
 	else:
+		cs.camera_shake()
 		player_hp = player_hp - amount
 		player_hp_bar.value = player_hp
 		player_hp_text.text = str(player_max_hp) + "/" + str(player_hp)
@@ -337,21 +348,21 @@ func show_shield_icon(shield_up:bool):
 func play_attack_blink():
 	var blink_tween : Tween = get_tree().create_tween()
 
-	blink_tween.tween_property((enemy.get_node("TextureRect") as TextureRect).material, "shader_parameter/time",1,1.0)
+	blink_tween.tween_property(enemy.sprite.material, "shader_parameter/time",1,1.0)
 	await blink_tween.finished
-	((enemy.get_node("Sprite2D") as TextureRect).material as ShaderMaterial).set_shader_parameter("time",0.0)
+	((enemy.get_node("TextureRect") as TextureRect).material as ShaderMaterial).set_shader_parameter("time",0.0)
 
 
 func play_attack_anim():
 	var a_shields_def_pos := []
 	for i:NinePatchRect in attack_shields:
-		i.position.y = $ColorRect/EnemyPos.position.y
+		i.global_position.y = enemy.global_position.y
 		a_shields_def_pos.append(Vector2(i.position.x,i.position.y))
 	var as_tween = get_tree().create_tween()
 	as_tween.set_loops(1)
 	as_tween.set_parallel(true)
 	for i:NinePatchRect in attack_shields:
-		as_tween.tween_property(i,"position",$ColorRect/EnemyPos.position - Vector2(i.pivot_offset.x,0),.2)
+		as_tween.tween_property(i,"position",enemy.global_position - Vector2(i.pivot_offset.x,0),.2)
 	as_tween.play()
 	await as_tween.finished
 	#print("fin")
@@ -362,15 +373,17 @@ func play_attack_anim():
 		attack_shields[i].position = a_shields_def_pos[i]
 		
 func new_bar():
+	if enemy_terminal.writing == false and in_conversation:
+		in_conversation = false 
+	if in_conversation:
+		return
 	player_done = false
-	if !player_blocking:
-		damage_player(1,1)
-	else:
-		show_shield_icon(true)
-		player_blocking = false
+
+	damage_player(1,1)
 	start_bar()
 
 func start_bar():
+
 	if cursor_tween and cursor_tween.is_running():
 		cursor_tween.kill()
 
@@ -397,10 +410,18 @@ func start_bar():
 			cursor_init_pos.lerp(cursor_final_pos, progress)
 		)
 		spawn_divider(possible_note_positions[j] - Vector2(4, 0))
-	succes_zone.size.x = (
-		possible_note_positions[possible_note_positions.size() - 2].x
-		- cursor_final_pos.x
-	)
+	
+	if possible_note_positions.size() >= 2:
+		succes_zone.size.x = (
+			possible_note_positions[possible_note_positions.size() - 2].x
+			- cursor_final_pos.x
+		)
+	else:
+		succes_zone.size.x = (
+			possible_note_positions[0].x
+			- cursor_final_pos.x
+		)
+		
 	note_pos_i = 0
 	cursor_inst.position = possible_note_positions[0]
 	
@@ -444,3 +465,18 @@ func spawn_divider(at:Vector2):
 	d_inst.position = at
 	$Control.add_child(d_inst)
 	dividers.append(d_inst)
+	
+func write(inp:String):
+	in_conversation = true
+	enemy_terminal.queue_write(inp)
+	
+func spawn_hit_rect(pos:Vector2):
+	var hit_rect_inst: HitRect = load(hit_rect_path).instantiate()
+	hit_rect_inst.global_position = pos
+	add_child(hit_rect_inst)
+
+func hitstop(frames:int):
+	get_tree().paused = true
+	for i in range(frames):
+		await get_tree().process_frame
+	get_tree().paused = false

@@ -12,6 +12,7 @@ class_name Echidna extends Control
 @export var p_act_dict := {"test act": test}
 @export var midi_map : MidiData = preload("res://midi/midi_basic_enemy_map.mid")
 @export var talk_voice_path:= "res://audio/sfx/def_talkvoice.wav"
+@onready var sprite: TextureRect = $TextureRect
 var bs:BattleSequence
 signal spared
 signal died
@@ -21,8 +22,8 @@ var test_points := 0
 func test():
 	test_points += 1
 	if test_points < 3:
-		bs.enemy_terminal.queue_write("Test dialogue 1.")
-		bs.enemy_terminal.queue_write("Test dialogue 2.")
+		bs.write("Test dialogue 1.")
+		bs.write("Test dialogue 2.")
 		bs.reset_panel()
 	else:
 		spared.emit()

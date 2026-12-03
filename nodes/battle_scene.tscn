@@ -6,7 +6,7 @@
 [ext_resource type="Script" uid="uid://dos3qhffr4v0a" path="res://addons/rhythm_notifier-6a45663809d9d6e8bfeaad0000fd19344d2dfbfe/addons/rhythm_notifier/rhythm_notifier.gd" id="4_elstw"]
 [ext_resource type="Shader" uid="uid://osupfqssotcf" path="res://scripts/fractalbg.gdshader" id="4_pvnho"]
 [ext_resource type="Shader" uid="uid://brkktr48cptd5" path="res://scripts/invert.gdshader" id="5_ncinl"]
-[ext_resource type="PackedScene" uid="uid://b2u6c847fqq1e" path="res://nodes/cursor.tscn" id="7_gvrxx"]
+[ext_resource type="PackedScene" uid="uid://cxmvbut1gha2q" path="res://nodes/cursor.tscn" id="7_gvrxx"]
 [ext_resource type="FontFile" uid="uid://d2i3pw07x727l" path="res://fonts/quaver.ttf" id="7_h847m"]
 [ext_resource type="Script" uid="uid://duc2q76og8doj" path="res://scripts/battle_terminal.gd" id="8_c8vew"]
 [ext_resource type="Script" uid="uid://irprssrpm5uk" path="res://scripts/battle_timer.gd" id="9_qk6qr"]

@@ -8,7 +8,7 @@
 _data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.200893, 0), 0.0, 0.0, 0, 0]
 point_count = 2
 
-[sub_resource type="CurveTexture" id="CurveTexture_natkl"]
+[sub_resource type="CurveTexture" id="CurveTexture_j33ih"]
 curve = SubResource("Curve_j33ih")
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_j33ih"]
@@ -22,7 +22,7 @@ initial_velocity_max = 0.5
 gravity = Vector3(0, 500, 0)
 scale_min = 3.0
 scale_max = 5.0
-scale_curve = SubResource("CurveTexture_natkl")
+scale_curve = SubResource("CurveTexture_j33ih")
 color = Color(0, 0, 0, 1)
 
 [node name="Node2D" type="Node2D"]

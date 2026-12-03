@@ -1,6 +1,6 @@
-[gd_scene load_steps=9 format=3 uid="uid://d02lywh208dif"]
+[gd_scene load_steps=12 format=3 uid="uid://d02lywh208dif"]
 
-[ext_resource type="Script" uid="uid://vaawwo8pvqth" path="res://scripts/echidna.gd" id="1_da1ht"]
+[ext_resource type="Script" uid="uid://bb8wpdg8jwsww" path="res://scripts/tutorial_enemy.gd" id="1_73i43"]
 [ext_resource type="Resource" uid="uid://c73d1h46lruo4" path="res://midi/tutnew.mid" id="2_73i43"]
 [ext_resource type="Texture2D" uid="uid://ulwj1rcp5is3" path="res://sprites/evilone_tut.png" id="2_j55mh"]
 [ext_resource type="Shader" uid="uid://c5kuc0qfvrhr2" path="res://scripts/blink.gdshader" id="3_73i43"]
@@ -13,6 +13,27 @@ shader_parameter/end_freq = 10.0
 shader_parameter/time = 0.0
 shader_parameter/flash_color = Color(1, 1, 1, 1)
 shader_parameter/blink_length = 0.5
+
+[sub_resource type="Curve" id="Curve_73i43"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.200893, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_natkl"]
+curve = SubResource("Curve_73i43")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_lrwx0"]
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(30, 40, 1)
+angle_min = -15.0
+angle_max = 15.0
+initial_velocity_min = 0.1
+initial_velocity_max = 0.5
+gravity = Vector3(0, 500, 0)
+scale_min = 3.0
+scale_max = 5.0
+scale_curve = SubResource("CurveTexture_natkl")
+color = Color(0, 0, 0, 1)
 
 [sub_resource type="Animation" id="Animation_lrwx0"]
 length = 0.001
@@ -37,13 +58,13 @@ tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
 tracks/0/path = NodePath("TextureRect:position")
-tracks/0/interp = 2
+tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
 "times": PackedFloat32Array(0, 1.5),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Vector2(-48, -58), Vector2(-48, -81)]
+"values": [Vector2(-48, -53), Vector2(-48, -64)]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_qaitp"]
@@ -55,11 +76,13 @@ _data = {
 [node name="Echidna" type="Control"]
 layout_mode = 3
 anchors_preset = 0
-script = ExtResource("1_da1ht")
+script = ExtResource("1_73i43")
+enemy_name = "Malice"
 enemy_music_path = "res://audio/music/tut.wav"
+atk = 3
 music_bpm = 115
 input_rate = 0.0
-difficulty = 10
+player_acts = ["Check"]
 midi_map = ExtResource("2_73i43")
 metadata/_custom_type_script = "uid://vaawwo8pvqth"
 
@@ -73,11 +96,20 @@ anchor_top = 0.325
 anchor_right = 0.174
 anchor_bottom = 0.326
 offset_left = -48.0
-offset_top = -77.498
+offset_top = -58.0
 offset_right = 52.0
-offset_bottom = 71.502
+offset_bottom = 91.0
 pivot_offset = Vector2(48, 58)
 texture = ExtResource("2_j55mh")
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="TextureRect"]
+z_index = 4096
+position = Vector2(48, 68)
+amount = 25
+speed_scale = 0.3
+randomness = 0.3
+local_coords = true
+process_material = SubResource("ParticleProcessMaterial_lrwx0")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 libraries = {

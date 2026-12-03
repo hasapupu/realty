@@ -181,7 +181,7 @@ func _process(delta):
 				hitstop(hitstop_amount)
 				#print(cursor.position.distance_to(cursor_final_pos))
 			else :
-				damage_player(1,1)
+				damage_player(1,enemy.atk)
 				spawn_hit_marker("Miss",cursor_inst.position)
 		elif Input.is_action_just_pressed("ui_right"):
 			player_done = true
@@ -193,7 +193,7 @@ func _process(delta):
 				spawn_hit_marker(but_list[selected_i].get_text(), cursor_inst.position)
 				hitstop(hitstop_amount)
 			else:
-				damage_player(1,1)
+				damage_player(1,enemy.atk)
 				spawn_hit_marker("Miss",cursor_inst.position)
 		elif Input.is_action_just_pressed("ui_accept"):
 			player_done = true
@@ -212,7 +212,7 @@ func _process(delta):
 					hitstop(hitstop_amount)
 				else:
 					spawn_hit_marker("Miss", cursor_inst.position)
-					damage_player(1,1)
+					damage_player(1,enemy.atk)
 			else:
 				player_attacking = false
 				var damage_amount = 170/(note_timer.time_left-enemy_attack_notes[note_timer.e_attack_index])
@@ -379,7 +379,7 @@ func new_bar():
 		return
 	player_done = false
 
-	damage_player(1,1)
+	damage_player(1,enemy.atk)
 	start_bar()
 
 func start_bar():

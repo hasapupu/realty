@@ -127,6 +127,8 @@ func _ready():
 	note_timer.start()
 	write("* (" + enemy.enemy_name + [" showed up!", " appeared!"," attacks!" ].pick_random() + ")")
 	reset_panel()
+	SoundManager.music.stop()
+	SoundManager.set_music_volume(.4)
 	audio.play()
 	#enemy_terminal.queue_write("Test dialogue.")
 
@@ -234,17 +236,17 @@ func block():
 	reset_panel()
 	
 func damage_player(bullshit:int = 1, amount:int = 100):
-	#print("amount")
-	SoundManager.play_sound(load("res://audio/sfx/player_hit.wav"))
-	
+	#print("amount")	
 
 	if player_blocking:
 		player_blocking = false
 	elif extra_block:
+		SoundManager.play_sound(load("res://audio/sfx/player_hit.wav"))#TODO change sfx
 		extra_block = false
 		show_shield_icon(false)
 		cs.camera_shake()
 	else:
+		SoundManager.play_sound(load("res://audio/sfx/player_hit.wav"))
 		cs.camera_shake()
 		player_hp = player_hp - amount
 		player_hp_bar.value = player_hp

@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=15
+type="Resource"
+uid="uid://bacgrb7hh4p4g"
+path="res://.godot/imported/cafe_joke.dialogue-13d18f1ccc533cd978b8b589d39e72c3.tres"
+
+[deps]
+
+source_file="res://dialogues/cafe_joke.dialogue"
+dest_files=["res://.godot/imported/cafe_joke.dialogue-13d18f1ccc533cd978b8b589d39e72c3.tres"]
+
+[params]
+
+defaults=true

@@ -139,12 +139,14 @@ region_rect = Rect2(23, 83, 17, 29)
 [node name="NavigationAgent2D" type="NavigationAgent2D" parent="."]
 navigation_layers = 2
 avoidance_enabled = true
+radius = 28.87
 avoidance_layers = 2
 avoidance_mask = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 position = Vector2(-0.5, -1)
 shape = SubResource("RectangleShape2D_40kyk")
+disabled = true
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 libraries = {

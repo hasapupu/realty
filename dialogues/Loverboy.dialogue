@@ -1,12 +1,12 @@
 ~ start
+do set_music("res://audio/music/sudden love.wav")
+Loverboy: Waaaa, that barista with the black hair has me completely FLOORED!
+Loverboy: I am completely fascinated by her, yet I don't even know her name...
+Loverboy: I know I should approach her, but I have nothing to give or say!
+Loverboy: Someone please help!
 if CurrScene.has_received_cutout == false:
-	do set_music("res://audio/music/sudden love.wav")
-	Loverboy: Waaaa, that barista with the black hair has me completely FLOORED!
-	Loverboy: I am completely fascinated by her, yet I don't even know her name...
-	Loverboy: I know I should approach her, but I have nothing to give or say!
-	Loverboy: Someone please help!
 	do set_music("res://audio/music/coffeeshop.wav")
-else:
+if CurrScene.has_received_cutout:
 	I give him the flower cutout.
 	do set_music("res://audio/music/racing heart.wav")
 	Loverboy: Waaaa, what is this???

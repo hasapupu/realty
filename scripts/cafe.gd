@@ -39,7 +39,8 @@ func move_lover(x,y):
 	local_save.flags["obstacle"] = true
 	loverboy_npx.queue_free()
 	loverboy.get_node("AnimationPlayer").play("walk_right")
-	loverboy.nav_to(x,y)
+	(loverboy.get_node("CollisionShape2D") as CollisionShape2D).disabled = true
+	nav_lover(x,y)
 	await loverboy.path_done
 	loverboy.get_node("AnimationPlayer").play("look_up")
 	barista_npc.dialogue_path = "res://dialogues/cafe_confession.dialogue"
@@ -47,6 +48,9 @@ func move_lover(x,y):
 	love_particles.visible = true
 	barrier.queue_free()
 	print(barrier)
+
+func nav_lover(x,y):
+	loverboy.nav_to(x,y)
 
 func move_player(x,y):
 	player.in_cuts = true
@@ -112,4 +116,4 @@ func set_black_and_white(val:bool):
 	spoopy.visible = !val
 	
 func load_battle():
-	(get_parent().get_parent() as MainGameLoop).initiate_battle_sequence(load("res://nodes/testenemy.tscn").instantiate())
+	(get_parent().get_parent() as MainGameLoop).initiate_battle_sequence(load("res://nodes/tutorial_enemy.tscn").instantiate())

@@ -1,6 +1,10 @@
 class_name Player extends CharacterBody2D
 @export var speed : float = 50
-@onready var direction : Vector2 = Vector2.ZERO
+@onready var direction : Vector2 = Vector2.ZERO:
+	set(value):
+		if value != Vector2.ZERO:
+			look_dir = value
+		direction = value
 @onready var raycast : RayCast2D = $RayCast2D
 var npc: Intractable
 var active: bool = false #NOT OBVIOUS MEANING, IRONICALLY MEANS "CUTSCENE IS ACTIVE", SO PLAYER IS INACTIVE!!!!
@@ -18,7 +22,10 @@ var naving := false:
 			emit_signal("finished_naving")
 		naving = value
 var nav_dir := Vector2.ZERO
+var look_dir : Vector2
+
 signal finished_naving
+
 
 func nav_to(x,y):
 	nav_agent.target_position = Vector2(x,y)
@@ -84,7 +91,7 @@ func _physics_process(delta: float) -> void:
 	velocity = Vector2.ZERO
 	if !active:
 		direction = Input.get_vector("ui_left","ui_right","ui_up","ui_down").normalized() 
-	raycast.target_position = direction * 15
+	raycast.target_position = look_dir * 15
 	if Input.is_action_just_pressed("inventory"):
 		if inventory_node.visible == false:
 			if active == false:

@@ -1297,6 +1297,9 @@ size = Vector2(20, 25)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xb318"]
 size = Vector2(32, 5)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yv5gm"]
+size = Vector2(16, 18)
+
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_cs2r0"]
 vertices = PackedVector2Array(8, 8, -8, 8, -8, -8, 8, -8)
 polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
@@ -1842,9 +1845,9 @@ sources/2 = SubResource("TileSetAtlasSource_k8dvw")
 sources/3 = SubResource("TileSetAtlasSource_y2wr3")
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_gpfdi"]
-vertices = PackedVector2Array(149.039, 76.0078, 224.453, 76.9609, 225.461, 83, 216.047, 83, 158.938, 81.9766, 151.883, 87.8594, 128.008, 93.0391, 135.359, 107.281, 25.4922, 130.82, 65.1172, 91, 78.8828, 91, 45.8594, 93.0313, 20.2031, 97.4297, 31.5938, 90.1719, -2.49219, 114.961, -6.22656, 84.6875, -10.6094, 89.6875)
-polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3, 4), PackedInt32Array(0, 4, 5, 6), PackedInt32Array(6, 5, 7, 8), PackedInt32Array(9, 10, 6, 8, 11), PackedInt32Array(12, 13, 11, 8, 14), PackedInt32Array(15, 12, 14, 16)])
-outlines = Array[PackedVector2Array]([PackedVector2Array(-5, 117, 25, 134, 137, 110, 154, 90, 160, 85, 216, 86, 229, 86, 227, 74, 148, 73, 127, 90, 79, 88, 65, 88, 46, 90, 31, 87, 20, 94, -7, 81, -14, 89)])
+vertices = PackedVector2Array(-7.10938, 92, 3.89844, 92.4219, 3.89063, 92.4219, 157.641, 80.9531, 151.703, 88.0781, 151.711, 88.0625, 148.969, 77.9766, 224.461, 77.0313, 225.461, 83, 216.109, 83, 127.898, 93.0391, 135.281, 107.383, 113.563, 114, 65.1172, 91, 78.8828, 91, 70.2188, 114, 45.1406, 93.1094, -9.28906, 124.578, -11, 111.82, -11, 92, 0.390625, 127, 45.2422, 127.977, 20.2734, 93.0469, 30.3672, 82.0313)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2), PackedInt32Array(3, 4, 5), PackedInt32Array(6, 7, 8, 9, 3), PackedInt32Array(10, 6, 3, 5, 11, 12), PackedInt32Array(13, 14, 10, 12, 15, 16), PackedInt32Array(17, 18, 19, 0, 2, 20), PackedInt32Array(21, 20, 22, 23, 16, 15), PackedInt32Array(2, 22, 20)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-14, 112, -12, 127, 0, 130, 46, 131, 71, 117, 114, 117, 137, 110, 154, 90, 159, 84, 216, 86, 229, 86, 227, 74, 148, 75, 127, 90, 79, 88, 65, 88, 46, 90, 30, 78, 19, 90, 4.01144, 89.4235, -7, 89, -14, 89)])
 agent_radius = 3.0
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_qqkrc"]
@@ -1866,8 +1869,6 @@ colors = PackedColorArray(0.992157, 0.992157, 0.992157, 0, 1, 1, 1, 1)
 gradient = SubResource("Gradient_xb318")
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_xb318"]
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_yv5gm"]
 
 [sub_resource type="Resource" id="Resource_rgait"]
 script = ExtResource("22_cs2r0")
@@ -1948,7 +1949,7 @@ position = Vector2(-121, 139)
 position = Vector2(-24, 137)
 
 [node name="Sprite2D13" parent="YSort" instance=ExtResource("17_7oaq4")]
-position = Vector2(4, 99)
+position = Vector2(-8, 109)
 
 [node name="Sprite2D15" parent="YSort" instance=ExtResource("18_g0bcl")]
 position = Vector2(-120, 160)
@@ -2037,7 +2038,7 @@ dialogue_path = "res://dialogues/Loverboy.dialogue"
 metadata/_custom_type_script = "uid://kk4o8o7n7foi"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="NPCs/Intractable6"]
-position = Vector2(14, 14)
+position = Vector2(2, 24)
 shape = SubResource("RectangleShape2D_m2axw")
 
 [node name="Intractable7" parent="NPCs" instance=ExtResource("4_6vgot")]
@@ -2131,6 +2132,16 @@ forced = true
 position = Vector2(16, 178.5)
 shape = SubResource("RectangleShape2D_xb318")
 
+[node name="Intractable19" type="Area2D" parent="NPCs"]
+position = Vector2(-40, 73)
+script = ExtResource("19_m2axw")
+int_name = "Lunchbox"
+dialogue_path = "res://dialogues/cafe_joke.dialogue"
+metadata/_custom_type_script = "uid://kk4o8o7n7foi"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="NPCs/Intractable19"]
+shape = SubResource("RectangleShape2D_yv5gm")
+
 [node name="CurrentScene" type="Node2D" parent="."]
 script = ExtResource("5_abwa2")
 
@@ -2183,6 +2194,8 @@ offset_left = -160.0
 offset_top = -120.0
 offset_right = 160.0
 offset_bottom = 120.0
+grow_horizontal = 2
+grow_vertical = 2
 color = Color(0, 0, 0, 0)
 
 [node name="CanvasLayer2" type="CanvasLayer" parent="Background"]
@@ -2219,15 +2232,6 @@ shadow_enabled = true
 shadow_color = Color(0, 0, 0, 0.976471)
 shadow_filter = 1
 texture = SubResource("GradientTexture1D_ajjug")
-
-[node name="BattleLoader2" type="Area2D" parent="Background"]
-script = ExtResource("23_gidk0")
-enemy_path = "res://nodes/tutorial_enemy.tscn"
-metadata/_custom_type_script = "uid://d2ly0kebqjv34"
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Background/BattleLoader2"]
-position = Vector2(83, 37)
-shape = SubResource("RectangleShape2D_yv5gm")
 
 [node name="Exits" type="Node2D" parent="."]
 

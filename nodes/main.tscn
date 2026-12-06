@@ -1,7 +1,8 @@
-[gd_scene load_steps=10 format=3 uid="uid://cdji77d84p6q6"]
+[gd_scene load_steps=12 format=3 uid="uid://cdji77d84p6q6"]
 
 [ext_resource type="Script" uid="uid://dpb0dj2qugb57" path="res://scripts/main.gd" id="1_a3ry3"]
 [ext_resource type="Script" uid="uid://coyt5u851bv1r" path="res://scripts/battle_shaker.gd" id="2_a3ry3"]
+[ext_resource type="Shader" uid="uid://djrefvoj1mpo2" path="res://shaders/vignette.gdshader" id="3_k8dvw"]
 [ext_resource type="Shader" uid="uid://cx0tmi3qqd50a" path="res://shaders/chromatic-aberation.gdshader" id="4_y2wr3"]
 [ext_resource type="Shader" uid="uid://bu1dkygyelfun" path="res://shaders/tilt-shift.gdshader" id="5_y2wr3"]
 
@@ -22,13 +23,19 @@ adjustment_saturation = 1.1
 adjustment_color_correction = SubResource("GradientTexture1D_k8dvw")
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_y2wr3"]
-shader = ExtResource("4_y2wr3")
-shader_parameter/strength = 0.135
+shader = ExtResource("3_k8dvw")
+shader_parameter/alpha = 0.07
+shader_parameter/inner_radius = 0.315
+shader_parameter/outer_radius = 1.0
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_sybi7"]
 shader = ExtResource("5_y2wr3")
 shader_parameter/limit = 0.2
 shader_parameter/blur = 2.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_6s2ku"]
+shader = ExtResource("4_y2wr3")
+shader_parameter/strength = 0.1
 
 [node name="Node2D" type="Node2D"]
 script = ExtResource("1_a3ry3")
@@ -57,14 +64,6 @@ environment = SubResource("Environment_k8dvw")
 [node name="CanvasLayer" type="CanvasLayer" parent="env"]
 layer = 128
 
-[node name="ColorRect" type="ColorRect" parent="env/CanvasLayer"]
-material = SubResource("ShaderMaterial_y2wr3")
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-
 [node name="ColorRect3" type="ColorRect" parent="env/CanvasLayer"]
 material = SubResource("ShaderMaterial_y2wr3")
 anchors_preset = 15
@@ -74,8 +73,15 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="ColorRect2" type="ColorRect" parent="env/CanvasLayer"]
-visible = false
 material = SubResource("ShaderMaterial_sybi7")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="env/CanvasLayer"]
+material = SubResource("ShaderMaterial_6s2ku")
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0

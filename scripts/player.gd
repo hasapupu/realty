@@ -50,12 +50,16 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	inventory_node.set_process(inventory_node.visible)
-	if Vector2.ZERO == direction:
+	if in_cuts or active:
 		raycast.enabled = false
+	else:
+		raycast.enabled = true
+	if Vector2.ZERO == direction:
+		#raycast.enabled = false
 		if !in_cuts:
 			anim.play(idle_dir)
 	else:
-		raycast.enabled = true
+		#raycast.enabled = true
 		if direction.x != 0:
 			if direction.x < 0:
 				anim.play("walk_left")

@@ -3,6 +3,7 @@ class_name MainMenu extends CanvasLayer
 var max_size = 3
 @onready var butts := [$Control/ColorRect/Label,$Control/ColorRect/Label2,$Control/ColorRect/Label3]
 @onready var def_strings := []
+var in_dialogue:=false
 
 var curr_butt_i := 0:
 	set(value):
@@ -33,22 +34,25 @@ func _process(_delta):
 	elif Input.is_action_just_pressed("ui_down"):
 		curr_butt_i += 1
 		SoundManager.play_sound(load("res://audio/sfx/menu sfx.wav"))
-	if Input.is_action_just_pressed("ui_accept"):
+	if Input.is_action_just_pressed("ui_accept") and !in_dialogue:
 		#print(butts[curr_butt_i].text)
 		match butts[curr_butt_i].text:
 			">Quit":
 				get_tree().quit()
 			">New Game":
-				if ResourceLoader.exists("user://" + "everything.tres"):
-					var files := DirAccess.open("user://")
-					files.list_dir_begin()
-					var name := files.get_next()
-					while name != "":
-						if ResourceLoader.exists("user://" + name):
-							print(name)
-							DirAccess.remove_absolute("user://" + name)
-						name = files.get_next()
-					files.list_dir_end()
+				in_dialogue = true
+				SoundManager.play_music(load("res://audio/sfx/loadin.wav"))
+				DialogueManager.show_dialogue_balloon(load("res://dialogues/startup.dialogue"))
+				await DialogueManager.dialogue_ended
+				var files := DirAccess.open("user://")
+				files.list_dir_begin()
+				var name := files.get_next()
+				while name != "":
+					if ResourceLoader.exists("user://" + name):
+						print(name)
+						DirAccess.remove_absolute("user://" + name)
+					name = files.get_next()
+				files.list_dir_end()
 				get_tree().change_scene_to_file("res://nodes/main.tscn")
 			">Continue":
 				get_tree().change_scene_to_file("res://nodes/main.tscn")

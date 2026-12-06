@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=15
+type="Resource"
+uid="uid://c3o683t00na6y"
+path="res://.godot/imported/cafe_startup.dialogue-a77b22349ceb377ff9b418e23dc6404c.tres"
+
+[deps]
+
+source_file="res://dialogues/cafe_startup.dialogue"
+dest_files=["res://.godot/imported/cafe_startup.dialogue-a77b22349ceb377ff9b418e23dc6404c.tres"]
+
+[params]
+
+defaults=true

@@ -8,7 +8,7 @@
 [ext_resource type="Script" path="res://addons/camera_shake.gd" id="5_2wrp4"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_u63mc"]
-size = Vector2(16, 8)
+size = Vector2(2, 2)
 
 [sub_resource type="Animation" id="Animation_me0cc"]
 length = 0.001
@@ -323,7 +323,7 @@ collide_with_bodies = false
 libraries = {
 &"": SubResource("AnimationLibrary_hqdnm")
 }
-autoplay = "idle"
+autoplay = "idle_up"
 
 [node name="NavigationAgent2D" type="NavigationAgent2D" parent="."]
 path_desired_distance = 6.0

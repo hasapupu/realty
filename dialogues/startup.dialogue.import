@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=15
+type="Resource"
+uid="uid://b5da5rxvxu681"
+path="res://.godot/imported/startup.dialogue-9bdc30e3524cc9db7293b0a016de0592.tres"
+
+[deps]
+
+source_file="res://dialogues/startup.dialogue"
+dest_files=["res://.godot/imported/startup.dialogue-9bdc30e3524cc9db7293b0a016de0592.tres"]
+
+[params]
+
+defaults=true

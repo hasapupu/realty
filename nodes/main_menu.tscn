@@ -206,7 +206,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="ColorRect" type="ColorRect" parent="Control/ColorRect"]
-z_index = 1
+z_index = 100
 material = SubResource("ShaderMaterial_uoa0k")
 layout_mode = 1
 anchors_preset = 15
@@ -216,13 +216,13 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="BackBufferCopy" type="BackBufferCopy" parent="Control/ColorRect"]
-z_index = 1
+z_index = 100
 position = Vector2(160, 120)
 scale = Vector2(1.6, 1.2)
 copy_mode = 2
 
 [node name="ColorRect3" type="ColorRect" parent="Control/ColorRect"]
-z_index = 2
+z_index = 101
 material = SubResource("ShaderMaterial_os7cv")
 layout_mode = 1
 anchors_preset = 15
@@ -232,13 +232,13 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="BackBufferCopy2" type="BackBufferCopy" parent="Control/ColorRect"]
-z_index = 2
+z_index = 101
 position = Vector2(159.5, 120)
 scale = Vector2(1.595, 1.2)
 copy_mode = 2
 
 [node name="ColorRect2" type="ColorRect" parent="Control/ColorRect"]
-z_index = 3
+z_index = 102
 material = SubResource("ShaderMaterial_mfo80")
 layout_mode = 1
 anchors_preset = 15

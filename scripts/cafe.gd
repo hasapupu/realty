@@ -29,6 +29,16 @@ func _ready():
 		love_particles.visible = true
 	await get_tree().process_frame
 	player = $YSort/CharacterBody2D
+	if local_save.flags.has("start_cuts") == false or local_save.flags["start_cuts"] == false:
+		local_save.flags["start_cuts"] = true
+		player.active = true
+		player.in_cuts = true
+		player.anim.stop()
+		player.anim.play("idle_up")
+		DialogueManager.show_dialogue_balloon(load("res://dialogues/cafe_startup.dialogue"))
+		await DialogueManager.dialogue_ended
+		player.active = false
+		player.in_cuts = false
 
 func hide_poster():
 	overlay.visible = true
@@ -94,7 +104,7 @@ func move_people():
 		i.position.x += 30
 	player.get_node("CollisionShape2D").disabled = true
 	player.position = Vector2(184, 155)
-	player.direction = Vector2.UP
+	player.anim.stop()
 	player.anim.play("idle_up")
 	player.camera.reset_smoothing()
 	tw = get_tree().create_tween()

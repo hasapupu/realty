@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bb8wpdg8jwsww" path="res://scripts/tutorial_enemy.gd" id="1_73i43"]
 [ext_resource type="Resource" uid="uid://c73d1h46lruo4" path="res://midi/tutnew.mid" id="2_73i43"]
-[ext_resource type="Texture2D" uid="uid://ulwj1rcp5is3" path="res://sprites/evilone_tut.png" id="2_j55mh"]
+[ext_resource type="Texture2D" uid="uid://bp7nb6rwq2c08" path="res://sprites/evilone_tut.png" id="2_j55mh"]
 [ext_resource type="Shader" uid="uid://c5kuc0qfvrhr2" path="res://scripts/blink.gdshader" id="3_73i43"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_lrwx0"]

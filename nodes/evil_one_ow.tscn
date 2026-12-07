@@ -1,7 +1,7 @@
-[gd_scene load_steps=7 format=3 uid="uid://dxigttckif0qk"]
+[gd_scene load_steps=10 format=3 uid="uid://dxigttckif0qk"]
 
 [ext_resource type="Script" uid="uid://c2lv0dmjygtmr" path="res://scripts/evilone_ow_anim.gd" id="1_ee3a3"]
-[ext_resource type="Texture2D" uid="uid://dybab88re5rns" path="res://sprites/evil_one_overworld.png" id="2_j33ih"]
+[ext_resource type="Texture2D" uid="uid://dmx8f6lvn8ye0" path="res://sprites/evil_one_overworld.png" id="2_j33ih"]
 [ext_resource type="Texture2D" uid="uid://18m3x6a0iegg" path="res://sprites/evil_one_overworld2.png" id="3_j33ih"]
 
 [sub_resource type="Curve" id="Curve_j33ih"]
@@ -25,6 +25,44 @@ scale_max = 5.0
 scale_curve = SubResource("CurveTexture_j33ih")
 color = Color(0, 0, 0, 1)
 
+[sub_resource type="Animation" id="Animation_j33ih"]
+resource_name = "laugh"
+length = 0.2
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [ExtResource("2_j33ih"), ExtResource("3_j33ih")]
+}
+
+[sub_resource type="Animation" id="Animation_natkl"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("2_j33ih")]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_maw1u"]
+_data = {
+&"RESET": SubResource("Animation_natkl"),
+&"laugh": SubResource("Animation_j33ih")
+}
+
 [node name="Node2D" type="Node2D"]
 script = ExtResource("1_ee3a3")
 
@@ -43,8 +81,14 @@ local_coords = true
 process_material = SubResource("ParticleProcessMaterial_j33ih")
 
 [node name="Sprite2D2" type="Sprite2D" parent="."]
+visible = false
 z_index = 4096
 position = Vector2(0, 20)
 texture = ExtResource("3_j33ih")
 region_enabled = true
 region_rect = Rect2(17, 46, 30, 11)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_maw1u")
+}

@@ -127,3 +127,6 @@ func set_black_and_white(val:bool):
 	
 func load_battle():
 	(get_parent().get_parent() as MainGameLoop).initiate_battle_sequence(load("res://nodes/tutorial_enemy.tscn").instantiate())
+
+func laugh():
+	spoopy.get_node("AnimationPlayer").play("laugh")

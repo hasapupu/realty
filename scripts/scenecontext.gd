@@ -7,7 +7,7 @@ func set_music(path:String, time = 1):
 	SoundManager.play_music(load(path),time)
 	
 func play_sfx(path:String):
-	SoundManager.play_sound(load("path"))
+	SoundManager.play_sound(load(path))
 
 func wait(seconds: float):
 	await  get_tree().create_timer(seconds).timeout

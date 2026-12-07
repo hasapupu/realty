@@ -67,7 +67,7 @@ var cursor_tween:Tween
 var final_note := false
 var extra_block := false
 var in_conversation := false
-@export var hitstop_amount:int = 3
+@export var hitstop_amount:int = 0
 @onready var hit_rect_path = "res://nodes/hit_rect.tscn"
 
 func _ready():

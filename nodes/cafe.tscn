@@ -1,4 +1,4 @@
-[gd_scene load_steps=73 format=4 uid="uid://ygrx4347wq1c"]
+[gd_scene load_steps=82 format=4 uid="uid://ygrx4347wq1c"]
 
 [ext_resource type="Script" uid="uid://bsphwdskiix6s" path="res://scripts/cafe.gd" id="1_cs2r0"]
 [ext_resource type="Texture2D" uid="uid://ju4xkdkcdqd1" path="res://sprites/Bedroom Asset Pack 001.png" id="1_qaqna"]
@@ -28,6 +28,9 @@
 [ext_resource type="Script" uid="uid://bfetnocwpi4i3" path="res://scripts/overworld_room.gd" id="22_cs2r0"]
 [ext_resource type="Script" uid="uid://d2ly0kebqjv34" path="res://scripts/battle_loader.gd" id="23_gidk0"]
 [ext_resource type="Shader" uid="uid://1nt3l1jmhcgp" path="res://scripts/blackandwhite.gdshader" id="25_8gerx"]
+[ext_resource type="Shader" uid="uid://djrefvoj1mpo2" path="res://shaders/vignette.gdshader" id="29_gpfdi"]
+[ext_resource type="Shader" uid="uid://bu1dkygyelfun" path="res://shaders/tilt-shift.gdshader" id="30_qqkrc"]
+[ext_resource type="Shader" uid="uid://cx0tmi3qqd50a" path="res://shaders/chromatic-aberation.gdshader" id="31_ovc6u"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_a3ry3"]
 texture = ExtResource("1_qaqna")
@@ -1882,6 +1885,37 @@ metadata/_custom_type_script = "uid://bfetnocwpi4i3"
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8gerx"]
 size = Vector2(32, 15)
 
+[sub_resource type="Gradient" id="Gradient_mhov7"]
+colors = PackedColorArray(0, 0, 0, 1, 0.816847, 0.689698, 0.656069, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_k8dvw"]
+gradient = SubResource("Gradient_mhov7")
+
+[sub_resource type="Environment" id="Environment_apmxg"]
+background_mode = 3
+glow_enabled = true
+glow_bloom = 0.61
+glow_hdr_threshold = 1.07
+glow_hdr_luminance_cap = 1.96
+adjustment_enabled = true
+adjustment_saturation = 1.1
+adjustment_color_correction = SubResource("GradientTexture1D_k8dvw")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_rb7et"]
+shader = ExtResource("29_gpfdi")
+shader_parameter/alpha = 0.07
+shader_parameter/inner_radius = 0.315
+shader_parameter/outer_radius = 1.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_1shtc"]
+shader = ExtResource("30_qqkrc")
+shader_parameter/limit = 0.2
+shader_parameter/blur = 2.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_tgmn4"]
+shader = ExtResource("31_ovc6u")
+shader_parameter/strength = 0.1
+
 [node name="Node2D" type="Node2D"]
 script = ExtResource("1_cs2r0")
 local_save = ExtResource("2_fqsvn")
@@ -2247,6 +2281,38 @@ shape = SubResource("RectangleShape2D_8gerx")
 
 [node name="Node2D" type="Node2D" parent="."]
 position = Vector2(215.695, 84.0995)
+
+[node name="env" type="Node2D" parent="."]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="env"]
+environment = SubResource("Environment_apmxg")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="env"]
+layer = 128
+
+[node name="ColorRect3" type="ColorRect" parent="env/CanvasLayer"]
+material = SubResource("ShaderMaterial_rb7et")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect2" type="ColorRect" parent="env/CanvasLayer"]
+material = SubResource("ShaderMaterial_1shtc")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="env/CanvasLayer"]
+material = SubResource("ShaderMaterial_tgmn4")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 
 [editable path="YSort/Sprite2D"]
 [editable path="YSort/Sprite2D5"]

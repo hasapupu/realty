@@ -9,6 +9,7 @@ var curr_room: SceneContext
 var save_path := "user://everything.tres"
 const battle_scene_path := "res://nodes/battle_scene.tscn"
 @onready var battle_parent : CanvasLayer = $battleParent
+@onready var post_proces_parent:Node = $env
 
 func _ready():
 	var savefile:MainSave = MainSave.new()
@@ -20,10 +21,12 @@ func _ready():
 		if ResourceLoader.exists("user://" + curr_room.save_name + ".tres"):
 			curr_room.local_save = ResourceLoader.load("user://" + curr_room.save_name + ".tres")
 	cr_node.add_child(curr_room)
+	change_post_process_chain(curr_room.get_node("env"))
 	player=player_pref.instantiate()
 	player.inventory = savefile.player_inventory
 	curr_room.get_node("YSort").add_child(player)
 	player.position = savefile.player_pos
+	player.camera.reset_smoothing()
 	for i in curr_room.get_node("Exits").get_children():
 		i.connect("player_entered",load_overworld_room)
 	SoundManager.play_music(load(def_mus_path),1,"music")
@@ -42,6 +45,7 @@ func load_overworld_room(new_room:OWRoom):
 		if ResourceLoader.exists("user://" + cr_inst.save_name + ".tres"):
 			cr_inst.local_save = ResourceLoader.load("user://" + cr_inst.save_name + ".tres")
 	cr_node.add_child(cr_inst)
+	change_post_process_chain(cr_inst.get_node("env"))
 	curr_room = cr_inst
 	SoundManager.play_music(load(new_room.room_music),1,"music")
 	SoundManager.set_music_volume(.4)
@@ -52,6 +56,7 @@ func load_overworld_room(new_room:OWRoom):
 	player.position = new_room.player_spawn
 	player.camera.global_position = player.global_position
 	player.camera.reset_smoothing()
+	#change_post_process_chain(curr_room.get_node("env"))
 	#player.camera.position_smoothing_enabled = true
 	
 func initiate_battle_sequence(enemy: Echidna):
@@ -61,7 +66,7 @@ func initiate_battle_sequence(enemy: Echidna):
 	bs_inst.enemy = enemy
 	bs_inst.player_max_hp = player.max_hp
 	bs_inst.player_hp = player.hp
-	bs_inst.inventory = player.inventory
+	bs_inst.inventory = player.inventory.duplicate()
 	bs_inst.inventory.append(load("res://items/test_item.tres") as Item)
 	#bs_inst.cs = player.camera.get_node("CameraShake")
 
@@ -92,3 +97,10 @@ func battle_killed():
 func game_over():
 	battle_parent.get_child(0).process_mode = Node.PROCESS_MODE_DISABLED
 	get_tree().change_scene_to_file("res://nodes/game_over.tscn")
+
+func change_post_process_chain(chain_parent: Node):
+	for i in post_proces_parent.get_children():
+		post_proces_parent.remove_child(i)
+		i.free()
+
+	chain_parent.reparent(post_proces_parent)

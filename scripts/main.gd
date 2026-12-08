@@ -10,6 +10,8 @@ var save_path := "user://everything.tres"
 const battle_scene_path := "res://nodes/battle_scene.tscn"
 @onready var battle_parent : CanvasLayer = $battleParent
 @onready var post_proces_parent:Node = $env
+var saved_post_process_chain:Node
+var battle_post_process_chain_path:String = "res://nodes/battle_pp_chain.tscn"
 
 func _ready():
 	var savefile:MainSave = MainSave.new()
@@ -62,31 +64,29 @@ func load_overworld_room(new_room:OWRoom):
 func initiate_battle_sequence(enemy: Echidna):
 	SoundManager.stop_music()
 	var bs_inst: BattleSequence = load(battle_scene_path).instantiate()
-
 	bs_inst.enemy = enemy
 	bs_inst.player_max_hp = player.max_hp
 	bs_inst.player_hp = player.hp
 	bs_inst.inventory = player.inventory.duplicate()
 	bs_inst.inventory.append(load("res://items/test_item.tres") as Item)
-	#bs_inst.cs = player.camera.get_node("CameraShake")
-
 	battle_parent.get_node("BattleShaker").add_child(bs_inst)
-
 	player.camera.reset_smoothing()
 	await get_tree().process_frame
-
 	bs_inst.position = Vector2.ZERO
-
 	enemy.spared.connect(battle_spared)
 	enemy.died.connect(battle_killed)
 	bs_inst.player_died.connect(game_over)
-
 	cr_node.process_mode = Node.PROCESS_MODE_DISABLED
+	saved_post_process_chain = post_proces_parent.get_child(0)
+	var pp_inst = load(battle_post_process_chain_path).instantiate()
+	add_child(pp_inst)
+	change_post_process_chain(pp_inst)
 
 func stop_battle_sequence():
 	battle_parent.get_child(0).queue_free()
 	cr_node.process_mode = Node.PROCESS_MODE_ALWAYS
 	player.camera.reset_smoothing()
+	change_post_process_chain(saved_post_process_chain)
 	
 func battle_spared():
 	stop_battle_sequence()

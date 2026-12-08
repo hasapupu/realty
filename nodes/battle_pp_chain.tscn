@@ -1,0 +1,27 @@
+[gd_scene load_steps=3 format=3 uid="uid://prm4shduxng0"]
+
+[ext_resource type="Shader" uid="uid://cx0tmi3qqd50a" path="res://shaders/chromatic-aberation.gdshader" id="1_gb1dl"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_a7edk"]
+shader = ExtResource("1_gb1dl")
+shader_parameter/strength = 0.3
+
+[node name="Node2D" type="Node2D"]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+layer = 100
+
+[node name="BackBufferCopy" type="BackBufferCopy" parent="CanvasLayer"]
+z_index = 100
+position = Vector2(160, 120)
+scale = Vector2(1.6, 1.2)
+copy_mode = 2
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer"]
+z_index = 101
+material = SubResource("ShaderMaterial_a7edk")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2

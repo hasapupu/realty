@@ -1,9 +1,10 @@
-[gd_scene load_steps=12 format=3 uid="uid://d02lywh208dif"]
+[gd_scene load_steps=16 format=3 uid="uid://d02lywh208dif"]
 
 [ext_resource type="Script" uid="uid://bb8wpdg8jwsww" path="res://scripts/tutorial_enemy.gd" id="1_73i43"]
 [ext_resource type="Resource" uid="uid://c73d1h46lruo4" path="res://midi/tutnew.mid" id="2_73i43"]
 [ext_resource type="Texture2D" uid="uid://bp7nb6rwq2c08" path="res://sprites/evilone_tut.png" id="2_j55mh"]
 [ext_resource type="Shader" uid="uid://c5kuc0qfvrhr2" path="res://scripts/blink.gdshader" id="3_73i43"]
+[ext_resource type="Texture2D" uid="uid://dggxrvjeu8v7l" path="res://sprites/evilone_tut2.png" id="5_lrwx0"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_lrwx0"]
 shader = ExtResource("3_73i43")
@@ -73,6 +74,43 @@ _data = {
 &"idle": SubResource("Animation_73i43")
 }
 
+[sub_resource type="Animation" id="Animation_qaitp"]
+resource_name = "attack"
+length = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("TextureRect:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [ExtResource("5_lrwx0"), ExtResource("2_j55mh")]
+}
+
+[sub_resource type="Animation" id="Animation_r8kcu"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("TextureRect:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("2_j55mh")]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_pbv7k"]
+_data = {
+&"RESET": SubResource("Animation_r8kcu"),
+&"attack": SubResource("Animation_qaitp")
+}
+
 [node name="Echidna" type="Control"]
 layout_mode = 3
 anchors_preset = 0
@@ -84,6 +122,7 @@ music_bpm = 115
 input_rate = 0.0
 player_acts = ["Check"]
 midi_map = ExtResource("2_73i43")
+attack_anim_name = "attack_2"
 metadata/_custom_type_script = "uid://vaawwo8pvqth"
 
 [node name="TextureRect" type="TextureRect" parent="."]
@@ -111,8 +150,13 @@ randomness = 0.3
 local_coords = true
 process_material = SubResource("ParticleProcessMaterial_lrwx0")
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+[node name="AnimationPlayer2" type="AnimationPlayer" parent="."]
 libraries = {
 &"": SubResource("AnimationLibrary_qaitp")
 }
 autoplay = "idle"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_pbv7k")
+}

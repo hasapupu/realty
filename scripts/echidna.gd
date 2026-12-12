@@ -18,6 +18,7 @@ signal spared
 signal died
 var test_points := 0
 @onready var anim_player : AnimationPlayer = $AnimationPlayer
+@export var attack_anim_name := "attack_1"
 
 func test():
 	test_points += 1
@@ -35,6 +36,5 @@ func windup():
 func attack():
 	anim_player.play("attack")
 	await anim_player.animation_finished
-	bs.enemy_attack_vfx_anim.play("attack_1")
+	bs.enemy_attack_vfx_anim.play(attack_anim_name)
 	await bs.enemy_attack_vfx_anim.animation_finished
-	bs.damage_player(0, 10)

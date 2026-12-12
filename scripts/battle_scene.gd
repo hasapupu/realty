@@ -246,6 +246,7 @@ func damage_player(bullshit:int = 1, amount:int = 100):
 		show_shield_icon(false)
 		cs.camera_shake()
 	else:
+		await enemy.attack()
 		SoundManager.play_sound(load("res://audio/sfx/player_hit.wav"))
 		cs.camera_shake()
 		player_hp = player_hp - amount

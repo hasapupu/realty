@@ -1,4 +1,4 @@
-[gd_scene load_steps=39 format=3 uid="uid://de6pth4lhbrx3"]
+[gd_scene load_steps=41 format=3 uid="uid://de6pth4lhbrx3"]
 
 [ext_resource type="Script" uid="uid://1ipdc2rptlx8" path="res://scripts/battle_scene.gd" id="1_3431j"]
 [ext_resource type="Texture2D" uid="uid://li4wknkj6rty" path="res://sprites/BlackandWhiteUI.png" id="1_pgqjp"]
@@ -25,6 +25,7 @@
 [ext_resource type="Texture2D" uid="uid://r3spotkwngay" path="res://sprites/attack_1/attack_11.png" id="22_xgdl5"]
 [ext_resource type="Texture2D" uid="uid://va8t3aawi6gh" path="res://sprites/attack_1/attack_12.png" id="23_r3e6l"]
 [ext_resource type="Texture2D" uid="uid://c72qehqvwyljr" path="res://sprites/attack_1/attack_13.png" id="24_74pj4"]
+[ext_resource type="Texture2D" uid="uid://dk48qqvoepam4" path="res://sprites/slash vfx.png" id="26_rsipq"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_ppnjv"]
 
@@ -134,10 +135,27 @@ tracks/0/keys = {
 "values": [null, ExtResource("12_ppnjv"), ExtResource("13_gvrxx"), ExtResource("14_rsipq"), ExtResource("15_c0qp8"), ExtResource("16_imgsx"), ExtResource("17_txnih"), ExtResource("18_753bg"), ExtResource("19_2ta1o"), ExtResource("20_l1ax4"), ExtResource("21_i8cm6"), ExtResource("22_xgdl5"), ExtResource("23_r3e6l"), ExtResource("24_74pj4"), null]
 }
 
+[sub_resource type="Animation" id="Animation_c0qp8"]
+resource_name = "attack_2"
+length = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("TextureRect3:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [ExtResource("26_rsipq"), null]
+}
+
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_x18k5"]
 _data = {
 &"RESET": SubResource("Animation_344mx"),
-&"attack_1": SubResource("Animation_5jev2")
+&"attack_1": SubResource("Animation_5jev2"),
+&"attack_2": SubResource("Animation_c0qp8")
 }
 
 [node name="Control" type="Control"]

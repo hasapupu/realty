@@ -1,10 +1,12 @@
-[gd_scene load_steps=16 format=3 uid="uid://d02lywh208dif"]
+[gd_scene load_steps=18 format=3 uid="uid://d02lywh208dif"]
 
 [ext_resource type="Script" uid="uid://bb8wpdg8jwsww" path="res://scripts/tutorial_enemy.gd" id="1_73i43"]
 [ext_resource type="Resource" uid="uid://c73d1h46lruo4" path="res://midi/tutnew.mid" id="2_73i43"]
-[ext_resource type="Texture2D" uid="uid://bp7nb6rwq2c08" path="res://sprites/evilone_tut.png" id="2_j55mh"]
 [ext_resource type="Shader" uid="uid://c5kuc0qfvrhr2" path="res://scripts/blink.gdshader" id="3_73i43"]
 [ext_resource type="Texture2D" uid="uid://dggxrvjeu8v7l" path="res://sprites/evilone_tut2.png" id="5_lrwx0"]
+[ext_resource type="Script" uid="uid://c8jiilavv2iw6" path="res://scripts/squiggle_rect.gd" id="5_qaitp"]
+[ext_resource type="Texture2D" uid="uid://ssaagkhfpj8g" path="res://sprites/evilone_squig1.png" id="6_pbv7k"]
+[ext_resource type="Texture2D" uid="uid://nlcuv71cl6sq" path="res://sprites/evilone_squig2.png" id="7_unxwh"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_lrwx0"]
 shader = ExtResource("3_73i43")
@@ -74,35 +76,35 @@ _data = {
 &"idle": SubResource("Animation_73i43")
 }
 
-[sub_resource type="Animation" id="Animation_qaitp"]
-resource_name = "attack"
-length = 0.2
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("TextureRect:texture")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.2),
-"transitions": PackedFloat32Array(1, 1),
-"update": 1,
-"values": [ExtResource("5_lrwx0"), ExtResource("2_j55mh")]
-}
-
 [sub_resource type="Animation" id="Animation_r8kcu"]
 length = 0.001
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("TextureRect:texture")
+tracks/0/path = NodePath("TextureRect:squig_sprites")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [ExtResource("2_j55mh")]
+"values": [[ExtResource("6_pbv7k"), ExtResource("7_unxwh")]]
+}
+
+[sub_resource type="Animation" id="Animation_qaitp"]
+resource_name = "attack"
+length = 0.4
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("TextureRect:squig_sprites")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [[ExtResource("5_lrwx0"), ExtResource("5_lrwx0")], [ExtResource("6_pbv7k"), ExtResource("6_pbv7k")]]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_pbv7k"]
@@ -139,7 +141,9 @@ offset_top = -58.0
 offset_right = 52.0
 offset_bottom = 91.0
 pivot_offset = Vector2(48, 58)
-texture = ExtResource("2_j55mh")
+texture = ExtResource("5_lrwx0")
+script = ExtResource("5_qaitp")
+squig_sprites = [ExtResource("6_pbv7k"), ExtResource("7_unxwh")]
 
 [node name="GPUParticles2D" type="GPUParticles2D" parent="TextureRect"]
 z_index = 4096

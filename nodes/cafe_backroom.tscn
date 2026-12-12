@@ -464,6 +464,12 @@ tile_set = SubResource("TileSet_gix6j")
 tile_map_data = PackedByteArray("AAAAAPr/AAAUAAUAAAD7//r/AAABAAsAAAD+//r/AAADAAsAAAAGAPv/AAAFAAsAAAAGAPz/AAAFAAsAAAAGAP3/AAAFAAsAAAAGAP7/AAAFAAsAAAAGAP//AAAFAAsAAAAGAAAAAAAFAAsAAAD6//3/AAAAAAsAAAD6////AAAAAAsAAAD///3/AAANAAkAAAD///7/AAANAAoAAAAAAP3/AAAOAAkAAAAAAP7/AAAOAAoAAAABAP3/AAAPAAkAAAABAP7/AAAPAAoAAAD9/wEAAAATAAoAAAADAAEAAAAUAAoAAAADAPn/AAAUAA0AAAA=")
 tile_set = SubResource("TileSet_gix6j")
 
+[node name="DirectionalLight2D" type="DirectionalLight2D" parent="Background"]
+visible = false
+position = Vector2(8, -31)
+energy = 0.38
+max_distance = 1.0
+
 [node name="YSort" type="Node2D" parent="."]
 y_sort_enabled = true
 

@@ -4,7 +4,7 @@
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_a7edk"]
 shader = ExtResource("1_gb1dl")
-shader_parameter/strength = 0.3
+shader_parameter/strength = 0.15
 
 [node name="Node2D" type="Node2D"]
 

@@ -21,6 +21,7 @@ config/icon="res://icon.svg"
 DialogueManager="*res://addons/dialogue_manager/dialogue_manager.gd"
 SoundManager="*res://addons/sound_manager/sound_manager.gd"
 CurrScene="*res://nodes/curr_scene.tscn"
+Squiggle="*res://scripts/squig.gd"
 
 [dialogue_manager]
 
@@ -36,7 +37,7 @@ window/stretch/mode="canvas_items"
 
 [editor]
 
-movie_writer/movie_file="D:/gameplay5.avi"
+movie_writer/movie_file="D:/gameplay6.avi"
 
 [editor_plugins]
 

@@ -1,4 +1,4 @@
-[gd_scene load_steps=82 format=4 uid="uid://ygrx4347wq1c"]
+[gd_scene load_steps=83 format=4 uid="uid://ygrx4347wq1c"]
 
 [ext_resource type="Script" uid="uid://bsphwdskiix6s" path="res://scripts/cafe.gd" id="1_cs2r0"]
 [ext_resource type="Texture2D" uid="uid://ju4xkdkcdqd1" path="res://sprites/Bedroom Asset Pack 001.png" id="1_qaqna"]
@@ -1875,6 +1875,8 @@ gradient = SubResource("Gradient_xb318")
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_xb318"]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gpfdi"]
+
 [sub_resource type="Resource" id="Resource_rgait"]
 script = ExtResource("22_cs2r0")
 instance_path = "res://nodes/cafe_backroom.tscn"
@@ -1910,11 +1912,11 @@ shader_parameter/outer_radius = 1.0
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_1shtc"]
 shader = ExtResource("30_qqkrc")
 shader_parameter/limit = 0.2
-shader_parameter/blur = 2.0
+shader_parameter/blur = 1.0
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_tgmn4"]
 shader = ExtResource("31_ovc6u")
-shader_parameter/strength = 0.1
+shader_parameter/strength = 0.15
 
 [node name="Node2D" type="Node2D"]
 script = ExtResource("1_cs2r0")
@@ -2269,6 +2271,15 @@ shadow_color = Color(0, 0, 0, 0.976471)
 shadow_filter = 1
 texture = SubResource("GradientTexture1D_ajjug")
 
+[node name="BattleLoader2" type="Area2D" parent="Background"]
+script = ExtResource("23_gidk0")
+enemy_path = "res://nodes/tutorial_enemy.tscn"
+metadata/_custom_type_script = "uid://d2ly0kebqjv34"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Background/BattleLoader2"]
+position = Vector2(93, 39)
+shape = SubResource("RectangleShape2D_gpfdi")
+
 [node name="Exits" type="Node2D" parent="."]
 
 [node name="Exit" parent="Exits" instance=ExtResource("21_kkpbd")]
@@ -2291,6 +2302,7 @@ environment = SubResource("Environment_apmxg")
 layer = 128
 
 [node name="ColorRect3" type="ColorRect" parent="env/CanvasLayer"]
+z_index = 100
 material = SubResource("ShaderMaterial_rb7et")
 anchors_preset = 15
 anchor_right = 1.0
@@ -2298,7 +2310,12 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
+[node name="BackBufferCopy" type="BackBufferCopy" parent="env/CanvasLayer"]
+z_index = 100
+copy_mode = 2
+
 [node name="ColorRect2" type="ColorRect" parent="env/CanvasLayer"]
+z_index = 101
 material = SubResource("ShaderMaterial_1shtc")
 anchors_preset = 15
 anchor_right = 1.0
@@ -2306,7 +2323,12 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
+[node name="BackBufferCopy2" type="BackBufferCopy" parent="env/CanvasLayer"]
+z_index = 101
+copy_mode = 2
+
 [node name="ColorRect" type="ColorRect" parent="env/CanvasLayer"]
+z_index = 102
 material = SubResource("ShaderMaterial_tgmn4")
 anchors_preset = 15
 anchor_right = 1.0

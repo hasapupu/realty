@@ -16,3 +16,6 @@ func fade_music(fade_time:float):
 	var te = get_tree().create_tween()
 	te.tween_method(SoundManager.set_music_volume,SoundManager.get_music_volume(),0,fade_time)
 	await te.finished
+	
+func set_default_balloon(balloon_path:String):
+	ProjectSettings.set_setting("dialogue_manager/runtime/balloon_path",balloon_path)

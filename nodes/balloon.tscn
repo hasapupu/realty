@@ -110,6 +110,21 @@ _data = {
 &"progress": SubResource("Animation_i6nbm")
 }
 
+[sub_resource type="Animation" id="Animation_g8n40"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../../../../..:theme:PanelContainer/styles/panel:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("3_fmxna")]
+}
+
 [sub_resource type="Animation" id="Animation_fmxna"]
 resource_name = "squiggle"
 length = 0.4
@@ -125,21 +140,6 @@ tracks/0/keys = {
 "transitions": PackedFloat32Array(1, 1),
 "update": 1,
 "values": [ExtResource("3_fmxna"), ExtResource("6_cd33p")]
-}
-
-[sub_resource type="Animation" id="Animation_g8n40"]
-length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("../../../../..:theme:PanelContainer/styles/panel:texture")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [ExtResource("3_fmxna")]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_cd33p"]

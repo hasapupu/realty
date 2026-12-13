@@ -1,4 +1,4 @@
-[gd_scene load_steps=19 format=3 uid="uid://dtogn5xws23rr"]
+[gd_scene load_steps=24 format=3 uid="uid://dtogn5xws23rr"]
 
 [ext_resource type="Shader" uid="uid://osupfqssotcf" path="res://scripts/fractalbg.gdshader" id="1_arvow"]
 [ext_resource type="Script" uid="uid://cbhecn0f1khcn" path="res://nodes/main_menu.gd" id="1_mfo80"]
@@ -7,6 +7,7 @@
 [ext_resource type="FontFile" uid="uid://ccd8hxfb26ry2" path="res://fonts/fibberish.ttf" id="4_ahhaq"]
 [ext_resource type="Shader" uid="uid://cx0tmi3qqd50a" path="res://shaders/chromatic-aberation.gdshader" id="4_gnhuj"]
 [ext_resource type="Shader" uid="uid://djrefvoj1mpo2" path="res://shaders/vignette.gdshader" id="5_gnhuj"]
+[ext_resource type="Shader" uid="uid://brkktr48cptd5" path="res://scripts/invert.gdshader" id="8_twwqj"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_urejr"]
 shader = ExtResource("1_arvow")
@@ -97,6 +98,9 @@ shader_parameter/outer_radius = 1.0
 shader = ExtResource("4_gnhuj")
 shader_parameter/strength = 0.25
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_anoic"]
+shader = ExtResource("8_twwqj")
+
 [sub_resource type="Environment" id="Environment_efjf0"]
 background_mode = 3
 tonemap_mode = 3
@@ -106,6 +110,43 @@ fog_mode = 1
 fog_density = 1.0
 adjustment_enabled = true
 adjustment_saturation = 1.2
+
+[sub_resource type="Animation" id="Animation_twwqj"]
+resource_name = "fade"
+length = 5.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Control/ColorRect/ColorRect2:material:shader_parameter/strength")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.25, 1.0]
+}
+
+[sub_resource type="Animation" id="Animation_os7cv"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Control/ColorRect/ColorRect2:material:shader_parameter/strength")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.25]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_2sf87"]
+_data = {
+&"RESET": SubResource("Animation_os7cv"),
+&"fade": SubResource("Animation_twwqj")
+}
 
 [node name="CanvasLayer" type="CanvasLayer"]
 script = ExtResource("1_mfo80")
@@ -247,5 +288,26 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
+[node name="BackBufferCopy3" type="BackBufferCopy" parent="Control/ColorRect"]
+z_index = 102
+position = Vector2(160, 120)
+scale = Vector2(1.6, 1.2)
+copy_mode = 2
+
+[node name="TextureRect" type="ColorRect" parent="Control/ColorRect"]
+z_index = 103
+material = SubResource("ShaderMaterial_anoic")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("Environment_efjf0")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_2sf87")
+}

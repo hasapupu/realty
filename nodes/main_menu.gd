@@ -3,6 +3,7 @@ class_name MainMenu extends CanvasLayer
 var max_size = 3
 @onready var butts := [$Control/ColorRect/Label,$Control/ColorRect/Label2,$Control/ColorRect/Label3]
 @onready var def_strings := []
+@onready var anim:AnimationPlayer = $AnimationPlayer
 var in_dialogue:=false
 
 var curr_butt_i := 0:
@@ -42,6 +43,7 @@ func _process(_delta):
 			">New Game":
 				in_dialogue = true
 				SoundManager.play_music(load("res://audio/sfx/loadin.wav"))
+				anim.play("fade")
 				DialogueManager.show_dialogue_balloon(load("res://dialogues/startup.dialogue"))
 				await DialogueManager.dialogue_ended
 				var files := DirAccess.open("user://")

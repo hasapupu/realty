@@ -25,7 +25,7 @@ Squiggle="*res://scripts/squig.gd"
 
 [dialogue_manager]
 
-runtime/balloon_path="res://nodes/balloon.tscn"
+runtime/balloon_path="uid://0pls4b6o7c05"
 
 [display]
 

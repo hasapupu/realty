@@ -18,6 +18,7 @@ var curr_sound := 1.0
 @onready var spoopy:Node2D = $YSort/Node2D
 
 func _ready():
+	set_default_balloon("res://nodes/balloon_ow.tscn")
 	if local_save.flags.has("poster") and local_save.flags["poster"]:
 		hide_poster()
 	if local_save.flags.has("obstacle"):

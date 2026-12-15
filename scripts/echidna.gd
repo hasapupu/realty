@@ -34,6 +34,7 @@ func windup():
 	#bs.damage_player(0, 10)
 
 func attack():
+	anim_player = $AnimationPlayer
 	anim_player.play("attack")
 	await anim_player.animation_finished
 	bs.enemy_attack_vfx_anim.play(attack_anim_name)

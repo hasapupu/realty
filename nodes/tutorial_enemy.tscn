@@ -1,7 +1,7 @@
 [gd_scene load_steps=18 format=3 uid="uid://d02lywh208dif"]
 
 [ext_resource type="Script" uid="uid://bb8wpdg8jwsww" path="res://scripts/tutorial_enemy.gd" id="1_73i43"]
-[ext_resource type="Resource" uid="uid://c73d1h46lruo4" path="res://midi/tutnew.mid" id="2_73i43"]
+[ext_resource type="Resource" uid="uid://dbcm88boearl2" path="res://midi/tutbuff.mid" id="2_r8kcu"]
 [ext_resource type="Shader" uid="uid://c5kuc0qfvrhr2" path="res://scripts/blink.gdshader" id="3_73i43"]
 [ext_resource type="Texture2D" uid="uid://dggxrvjeu8v7l" path="res://sprites/evilone_tut2.png" id="5_lrwx0"]
 [ext_resource type="Script" uid="uid://c8jiilavv2iw6" path="res://scripts/squiggle_rect.gd" id="5_qaitp"]
@@ -119,11 +119,11 @@ anchors_preset = 0
 script = ExtResource("1_73i43")
 enemy_name = "Malice"
 enemy_music_path = "res://audio/music/tut.wav"
-atk = 3
+atk = 30
 music_bpm = 115
 input_rate = 0.0
 player_acts = ["Check"]
-midi_map = ExtResource("2_73i43")
+midi_map = ExtResource("2_r8kcu")
 attack_anim_name = "attack_2"
 metadata/_custom_type_script = "uid://vaawwo8pvqth"
 
@@ -146,7 +146,7 @@ script = ExtResource("5_qaitp")
 squig_sprites = [ExtResource("6_pbv7k"), ExtResource("7_unxwh")]
 
 [node name="GPUParticles2D" type="GPUParticles2D" parent="TextureRect"]
-z_index = 4096
+z_index = 50
 position = Vector2(48, 68)
 amount = 25
 speed_scale = 0.3

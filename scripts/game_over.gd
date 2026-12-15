@@ -12,6 +12,8 @@ func _ready() -> void:
 
 
 func _on_item_list_item_activated(index: int) -> void:
+	SoundManager.play_ambient_sound(load("res://audio/sfx/menu sfx.wav"))
+
 	match index:
 		0:
 			get_tree().change_scene_to_file("res://nodes/main.tscn")
@@ -23,3 +25,4 @@ func _on_item_list_item_selected(index: int) -> void:
 	for i in labels:
 		i.visible = false
 	labels[index].visible = true
+	SoundManager.play_ambient_sound(load("res://audio/sfx/menu sfx.wav"))

@@ -286,13 +286,19 @@ func kill_player():
 	c_active = false
 	audio.stop()
 	note_timer.paused = true
-
+	
 	#await get_tree().create_timer(1)
 	fadeout_anim.play("fade_out")
 	await  get_tree().process_frame
 	await  fadeout_anim.animation_finished
 	#print("aaaaaaa")
 	await get_tree().create_timer(1).timeout
+	if enemy.enemy_name.to_lower() == "malice":
+		var savefile:MainSave = MainSave.new()
+		savefile.mus_path = "res://audio/music/The layer above.ogg"
+		savefile.scene_path = "res://nodes/diner_l1.tscn"
+		ResourceSaver.save(savefile,"user://everything.tres")
+
 	player_died.emit()
 
 func get_note_start_times(midi_data: MidiData, bpm: float) -> Array[Dictionary]:

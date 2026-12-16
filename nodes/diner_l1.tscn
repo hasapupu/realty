@@ -1,4 +1,4 @@
-[gd_scene load_steps=40 format=4 uid="uid://d3mjhscrutg8x"]
+[gd_scene load_steps=47 format=4 uid="uid://d3mjhscrutg8x"]
 
 [ext_resource type="Script" uid="uid://bdo31y3qhfdgo" path="res://scripts/scenecontext.gd" id="1_bril2"]
 [ext_resource type="Texture2D" uid="uid://ju4xkdkcdqd1" path="res://sprites/Bedroom Asset Pack 001.png" id="2_7r07s"]
@@ -6,9 +6,11 @@
 [ext_resource type="Texture2D" uid="uid://b2momem8o3bhm" path="res://sprites/tiles_realty.png" id="4_akh3q"]
 [ext_resource type="Texture2D" uid="uid://px202sgkmu00" path="res://sprites/second tiles realty.png" id="5_shmuj"]
 [ext_resource type="Shader" uid="uid://cx0tmi3qqd50a" path="res://shaders/chromatic-aberation.gdshader" id="6_i6pi4"]
+[ext_resource type="Texture2D" uid="uid://qtyax0pq4hnc" path="res://sprites/the slave/the slave.png" id="6_vemx4"]
 [ext_resource type="Shader" uid="uid://bu1dkygyelfun" path="res://shaders/tilt-shift.gdshader" id="7_akh3q"]
 [ext_resource type="Shader" uid="uid://djrefvoj1mpo2" path="res://shaders/vignette.gdshader" id="8_shmuj"]
 [ext_resource type="Shader" uid="uid://do0goehvbiwut" path="res://shaders/squiggle_overlay.gdshader" id="9_gq4jx"]
+[ext_resource type="Script" uid="uid://kk4o8o7n7foi" path="res://scripts/interactable.gd" id="11_jxdgs"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_gq4jx"]
 texture = ExtResource("2_7r07s")
@@ -1652,6 +1654,96 @@ sources/0 = SubResource("TileSetAtlasSource_fs66u")
 sources/1 = SubResource("TileSetAtlasSource_0p45t")
 sources/2 = SubResource("TileSetAtlasSource_i6pi4")
 
+[sub_resource type="Animation" id="Animation_vemx4"]
+resource_name = "sweep"
+length = 2.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:flip_h")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CPUParticles2D:emitting")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("CPUParticles2D2:emitting")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(1),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_jxdgs"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:flip_h")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CPUParticles2D:emitting")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("CPUParticles2D2:emitting")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_jxdgs"]
+_data = {
+&"RESET": SubResource("Animation_jxdgs"),
+&"sweep": SubResource("Animation_vemx4")
+}
+
+[sub_resource type="Curve" id="Curve_vemx4"]
+_data = [Vector2(0.00940439, 1), 0.0, 0.0, 0, 0, Vector2(0.517241, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_8whxn"]
 texture = ExtResource("2_7r07s")
 0:0/0 = 0
@@ -3231,6 +3323,9 @@ shader_parameter/strength = 0.1
 shader_parameter/fps = 4.0
 shader_parameter/noise = SubResource("NoiseTexture2D_jxdgs")
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jxdgs"]
+size = Vector2(20, 28)
+
 [node name="SceneContext" type="Node2D"]
 script = ExtResource("1_bril2")
 metadata/_custom_type_script = "uid://bdo31y3qhfdgo"
@@ -3246,6 +3341,41 @@ tile_set = SubResource("TileSet_mfomm")
 y_sort_enabled = true
 tile_map_data = PackedByteArray("AAD4/wUAAgAEAA4AAAD4/wkAAgAEAA4AAAD+/wkAAgAEAA4AAAAFAAkAAgAEAA4AAAD7/wcAAgAEAA4AAAALAAkAAgAEAA4AAAAFAAUAAgAEAA4AAAA=")
 tile_set = SubResource("TileSet_i47g0")
+
+[node name="Sprite2D" type="Sprite2D" parent="YSort"]
+position = Vector2(215, 96)
+texture = ExtResource("6_vemx4")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="YSort/Sprite2D"]
+libraries = {
+&"": SubResource("AnimationLibrary_jxdgs")
+}
+autoplay = "sweep"
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="YSort/Sprite2D"]
+position = Vector2(-9, 12)
+amount = 27
+one_shot = true
+explosiveness = 1.0
+direction = Vector2(-10, 0)
+gravity = Vector2(0, 0)
+initial_velocity_min = 5.0
+initial_velocity_max = 30.0
+scale_amount_curve = SubResource("Curve_vemx4")
+color = Color(0, 0, 0, 1)
+
+[node name="CPUParticles2D2" type="CPUParticles2D" parent="YSort/Sprite2D"]
+position = Vector2(10, 12)
+emitting = false
+amount = 27
+one_shot = true
+explosiveness = 1.0
+direction = Vector2(10, 0)
+gravity = Vector2(0, 0)
+initial_velocity_min = 5.0
+initial_velocity_max = 30.0
+scale_amount_curve = SubResource("Curve_vemx4")
+color = Color(0, 0, 0, 1)
 
 [node name="Background" type="Node2D" parent="."]
 
@@ -3316,3 +3446,18 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+
+[node name="NPCs" type="Node2D" parent="."]
+
+[node name="Intractable" type="Area2D" parent="NPCs"]
+position = Vector2(214, 103)
+collision_layer = 2
+collision_mask = 2
+script = ExtResource("11_jxdgs")
+int_name = "the slave"
+dialogue_path = "res://dialogues/the_slave.dialogue"
+metadata/_custom_type_script = "uid://kk4o8o7n7foi"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="NPCs/Intractable"]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_jxdgs")

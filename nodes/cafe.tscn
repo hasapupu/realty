@@ -2172,6 +2172,8 @@ shape = SubResource("RectangleShape2D_xb318")
 
 [node name="Intractable19" type="Area2D" parent="NPCs"]
 position = Vector2(-40, 73)
+collision_layer = 2
+collision_mask = 2
 script = ExtResource("19_m2axw")
 int_name = "Lunchbox"
 dialogue_path = "res://dialogues/cafe_joke.dialogue"

@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=15
+type="Resource"
+uid="uid://b4xgyyi1m5koo"
+path="res://.godot/imported/the_slave.dialogue-abfcf503c1af214ae4082cb4584316fb.tres"
+
+[deps]
+
+source_file="res://dialogues/the_slave.dialogue"
+dest_files=["res://.godot/imported/the_slave.dialogue-abfcf503c1af214ae4082cb4584316fb.tres"]
+
+[params]
+
+defaults=true

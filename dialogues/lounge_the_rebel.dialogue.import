@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=15
+type="Resource"
+uid="uid://2wuaoky5tcxf"
+path="res://.godot/imported/lounge_the_rebel.dialogue-dc3d3fbdd401f8caab2d1d904d3b1352.tres"
+
+[deps]
+
+source_file="res://dialogues/lounge_the_rebel.dialogue"
+dest_files=["res://.godot/imported/lounge_the_rebel.dialogue-dc3d3fbdd401f8caab2d1d904d3b1352.tres"]
+
+[params]
+
+defaults=true

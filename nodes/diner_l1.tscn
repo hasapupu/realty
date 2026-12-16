@@ -1,4 +1,4 @@
-[gd_scene load_steps=47 format=4 uid="uid://d3mjhscrutg8x"]
+[gd_scene load_steps=48 format=4 uid="uid://d3mjhscrutg8x"]
 
 [ext_resource type="Script" uid="uid://bdo31y3qhfdgo" path="res://scripts/scenecontext.gd" id="1_bril2"]
 [ext_resource type="Texture2D" uid="uid://ju4xkdkcdqd1" path="res://sprites/Bedroom Asset Pack 001.png" id="2_7r07s"]
@@ -8,6 +8,7 @@
 [ext_resource type="Shader" uid="uid://cx0tmi3qqd50a" path="res://shaders/chromatic-aberation.gdshader" id="6_i6pi4"]
 [ext_resource type="Texture2D" uid="uid://qtyax0pq4hnc" path="res://sprites/the slave/the slave.png" id="6_vemx4"]
 [ext_resource type="Shader" uid="uid://bu1dkygyelfun" path="res://shaders/tilt-shift.gdshader" id="7_akh3q"]
+[ext_resource type="Texture2D" uid="uid://5pbnv2knnu60" path="res://sprites/the rebel/the_rebel.png" id="7_lcyhw"]
 [ext_resource type="Shader" uid="uid://djrefvoj1mpo2" path="res://shaders/vignette.gdshader" id="8_shmuj"]
 [ext_resource type="Shader" uid="uid://do0goehvbiwut" path="res://shaders/squiggle_overlay.gdshader" id="9_gq4jx"]
 [ext_resource type="Script" uid="uid://kk4o8o7n7foi" path="res://scripts/interactable.gd" id="11_jxdgs"]
@@ -1654,6 +1655,45 @@ sources/0 = SubResource("TileSetAtlasSource_fs66u")
 sources/1 = SubResource("TileSetAtlasSource_0p45t")
 sources/2 = SubResource("TileSetAtlasSource_i6pi4")
 
+[sub_resource type="Animation" id="Animation_jxdgs"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:flip_h")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CPUParticles2D:emitting")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("CPUParticles2D2:emitting")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
 [sub_resource type="Animation" id="Animation_vemx4"]
 resource_name = "sweep"
 length = 2.0
@@ -1693,45 +1733,6 @@ tracks/2/keys = {
 "transitions": PackedFloat32Array(1),
 "update": 1,
 "values": [true]
-}
-
-[sub_resource type="Animation" id="Animation_jxdgs"]
-length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath(".:flip_h")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [false]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("CPUParticles2D:emitting")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [true]
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("CPUParticles2D2:emitting")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [false]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_jxdgs"]
@@ -3343,6 +3344,7 @@ tile_map_data = PackedByteArray("AAD4/wUAAgAEAA4AAAD4/wkAAgAEAA4AAAD+/wkAAgAEAA4
 tile_set = SubResource("TileSet_i47g0")
 
 [node name="Sprite2D" type="Sprite2D" parent="YSort"]
+y_sort_enabled = true
 position = Vector2(215, 96)
 texture = ExtResource("6_vemx4")
 
@@ -3376,6 +3378,10 @@ initial_velocity_min = 5.0
 initial_velocity_max = 30.0
 scale_amount_curve = SubResource("Curve_vemx4")
 color = Color(0, 0, 0, 1)
+
+[node name="Sprite2D2" type="Sprite2D" parent="YSort"]
+position = Vector2(81, -30)
+texture = ExtResource("7_lcyhw")
 
 [node name="Background" type="Node2D" parent="."]
 

@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=15
+type="Resource"
+uid="uid://buc1c6bdq374e"
+path="res://.godot/imported/shop_debug.dialogue-6f7f92a94e06a36482c5b34574e8eb41.tres"
+
+[deps]
+
+source_file="res://dialogues/shop_debug.dialogue"
+dest_files=["res://.godot/imported/shop_debug.dialogue-6f7f92a94e06a36482c5b34574e8eb41.tres"]
+
+[params]
+
+defaults=true

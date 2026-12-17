@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=15
+type="Resource"
+uid="uid://ddkb2yonjpakm"
+path="res://.godot/imported/lounge_puddle.dialogue-16226d7e84fa11b82ca7c34b269ec394.tres"
+
+[deps]
+
+source_file="res://dialogues/lounge_puddle.dialogue"
+dest_files=["res://.godot/imported/lounge_puddle.dialogue-16226d7e84fa11b82ca7c34b269ec394.tres"]
+
+[params]
+
+defaults=true

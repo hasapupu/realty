@@ -3,15 +3,15 @@ Interrupting a moment of true love sounds ungentlemanly, truly only the lowest f
 - Interrupt
 	do set_music("res://audio/music/sudden love.wav")
 	Lovefool: I-I have something for you..
-	Emily: Really? For me?
-	Emily: Oh wait, you, yes you, I see you standing back there.
-	Emily: Can't you see we're in the middle of something here?
-	Emily: What do you want?
+	Emily: Really? For me? [#voice=res://audio/sfx/voice_goth.wav]
+	Emily: Oh wait, you, yes you, I see you standing back there. [#voice=res://audio/sfx/voice_goth.wav]
+	Emily: Can't you see we're in the middle of something here? [#voice=res://audio/sfx/voice_goth.wav]
+	Emily: What do you want? [#voice=res://audio/sfx/voice_goth.wav]
 	- Backroom: 
-		Emily: Oh come one, you're bothering me with that?
-		Emily: Do what you want I don't care.
+		Emily: Oh come one, you're bothering me with that? [#voice=res://audio/sfx/voice_goth.wav]
+		Emily: Do what you want I don't care. [#voice=res://audio/sfx/voice_goth.wav]
 	- Nothing:
-		Emily: THEN GO AWAY!
+		Emily: THEN GO AWAY! [#voice=res://audio/sfx/voice_goth.wav]
 	do set_music("res://audio/music/coffeeshop.wav")
 - Don't
 => END

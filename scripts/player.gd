@@ -60,7 +60,7 @@ func _process(delta: float) -> void:
 			anim.play(idle_dir)
 	else:
 		#raycast.enabled = true
-		if direction.x != 0:
+		if abs(direction.x) > abs(direction.y):
 			if direction.x < 0:
 				anim.play("walk_left")
 				idle_dir = "idle_left"

@@ -325,6 +325,8 @@ libraries = {
 }
 autoplay = "idle_up"
 
+[node name="AnimationPlayer2" type="AnimationPlayer" parent="."]
+
 [node name="NavigationAgent2D" type="NavigationAgent2D" parent="."]
 path_desired_distance = 6.0
 target_desired_distance = 6.0

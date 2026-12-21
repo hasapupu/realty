@@ -1,7 +1,8 @@
 ~ start
-Disillusion: Did you have a nice nap, sleepyhead? [#voice=res://audio/sfx/voice_disillusion.wav]
-Disillusion: Looks like you might have slept a little too well, [#voice=res://audio/sfx/voice_disillusion.wav]
-Disillusion: considering your supposed equal just beat the brakes off of you. [#voice=res://audio/sfx/voice_disillusion.wav]
-Disillusion: For someone who's supposed to be doing this for eternity, [#voice=res://audio/sfx/voice_disillusion.wav]
-Disillusion: You sure as hell look like you have no clue what you're doing. [#voice=res://audio/sfx/voice_disillusion.wav]
+[#voice=res://audio/sfx/voice_disillusion.wav]
+Disillusion: Did you have a nice nap, sleepyhead? 
+Disillusion: Looks like you might have slept a little too well, 
+Disillusion: considering your supposed equal just beat the brakes off of you.
+Disillusion: For someone who's supposed to be doing this for eternity, 
+Disillusion: You sure as hell look like you have no clue what you're doing. 
 => END

@@ -1,10 +1,11 @@
 ~ start
-The Slave: ...  [#voice=res://audio/sfx/voice_slave.wav]
-The Slave: So you woke up?  [#voice=res://audio/sfx/voice_slave.wav]
-The Slave: ...The hero... [#voice=res://audio/sfx/voice_slave.wav]
-The Slave: What is your purpose? [#voice=res://audio/sfx/voice_slave.wav]
-The Slave: ..Justice..? [#voice=res://audio/sfx/voice_slave.wav]
-The Slave: Well, get to it, then. [#voice=res://audio/sfx/voice_slave.wav]
-The Slave: ...I'll be here... [#voice=res://audio/sfx/voice_slave.wav]
-The Slave: ...Sweeping... [#voice=res://audio/sfx/voice_slave.wav]
+[#voice=res://audio/sfx/voice_slave.wav]
+The Slave: ...  
+The Slave: So you woke up?  
+The Slave: ...The hero... 
+The Slave: What is your purpose?
+The Slave: ..Justice..? 
+The Slave: Well, get to it, then.
+The Slave: ...I'll be here... 
+The Slave: ...Sweeping... 
 => END

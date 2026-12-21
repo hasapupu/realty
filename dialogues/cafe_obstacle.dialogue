@@ -1,5 +1,6 @@
 ~ start
-Emily: Come on man, you know the backroom is for employees only. [#voice=res://audio/sfx/voice_goth.wav]
+[#voice=res://audio/sfx/voice_goth.wav]
+Emily: Come on man, you know the backroom is for employees only. 
 do wait(0)
 do move_player(16,142)
 => END

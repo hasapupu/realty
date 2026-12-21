@@ -1,4 +1,4 @@
-[gd_scene load_steps=53 format=4 uid="uid://d3mjhscrutg8x"]
+[gd_scene load_steps=54 format=4 uid="uid://d3mjhscrutg8x"]
 
 [ext_resource type="Script" uid="uid://0vnbwe51uo8s" path="res://scripts/diner_l_1.gd" id="1_fs66u"]
 [ext_resource type="Texture2D" uid="uid://ju4xkdkcdqd1" path="res://sprites/Bedroom Asset Pack 001.png" id="2_7r07s"]
@@ -730,6 +730,7 @@ texture = ExtResource("4_akh3q")
 19:11/size_in_atlas = Vector2i(3, 2)
 19:11/0 = 0
 19:11/0/texture_origin = Vector2i(0, 8)
+19:11/0/physics_layer_0/polygon_0/points = PackedVector2Array(-18.8852, -7.55407, 12.2304, -7.55407, 19.4247, -7.73392, 18.8852, 0.179859, -18.5254, 0.719435)
 0:12/0 = 0
 1:12/0 = 0
 2:12/0 = 0
@@ -769,13 +770,16 @@ texture = ExtResource("4_akh3q")
 1:14/0 = 0
 2:14/size_in_atlas = Vector2i(1, 2)
 2:14/0 = 0
-2:14/0/physics_layer_0/polygon_0/points = PackedVector2Array(-6.47491, 0.719435, 8, 0.539577, 6.83463, 14.7484, -6.65477, 15.1081)
+2:14/0/y_sort_origin = 12
+2:14/0/physics_layer_0/polygon_0/points = PackedVector2Array(-6.29506, 1.07915, 5.93534, 1.07915, 5.75548, 14.3887, -7.19435, 14.2088)
 3:14/size_in_atlas = Vector2i(1, 2)
 3:14/0 = 0
-3:14/0/physics_layer_0/polygon_0/points = PackedVector2Array(-6.47491, 0.719435, 8, 0.539577, 6.83463, 14.7484, -6.65477, 15.1081)
+3:14/0/y_sort_origin = 12
+3:14/0/physics_layer_0/polygon_0/points = PackedVector2Array(-6.29506, 1.07915, 5.93534, 1.07915, 5.75548, 14.3887, -7.19435, 14.2088)
 4:14/size_in_atlas = Vector2i(1, 2)
 4:14/0 = 0
-4:14/0/physics_layer_0/polygon_0/points = PackedVector2Array(-6.47491, 0.719435, 8, 0.539577, 6.83463, 14.7484, -6.65477, 15.1081)
+4:14/0/y_sort_origin = 12
+4:14/0/physics_layer_0/polygon_0/points = PackedVector2Array(-6.29506, 1.07915, 5.93534, 1.07915, 5.75548, 14.3887, -7.19435, 14.2088)
 6:14/0 = 0
 7:14/0 = 0
 8:14/0 = 0
@@ -1613,13 +1617,13 @@ texture = ExtResource("4_akh3q")
 1:14/0 = 0
 2:14/size_in_atlas = Vector2i(1, 2)
 2:14/0 = 0
-2:14/0/physics_layer_0/polygon_0/points = PackedVector2Array(-6.47491, 1.79859, 6.29506, 1.25901, 6.47491, 15.1081, -6.47491, 13.6693)
+2:14/0/y_sort_origin = 12
 3:14/size_in_atlas = Vector2i(1, 2)
 3:14/0 = 0
-3:14/0/physics_layer_0/polygon_0/points = PackedVector2Array(-6.47491, 1.79859, 6.29506, 1.25901, 6.47491, 15.1081, -6.47491, 13.6693)
+3:14/0/y_sort_origin = 12
 4:14/size_in_atlas = Vector2i(1, 2)
 4:14/0 = 0
-4:14/0/physics_layer_0/polygon_0/points = PackedVector2Array(-6.47491, 1.79859, 6.29506, 1.25901, 6.47491, 15.1081, -6.47491, 13.6693)
+4:14/0/y_sort_origin = 12
 6:14/0 = 0
 7:14/0 = 0
 8:14/0 = 0
@@ -3103,6 +3107,7 @@ texture = ExtResource("4_akh3q")
 20:5/size_in_atlas = Vector2i(2, 4)
 20:5/0 = 0
 20:5/0/texture_origin = Vector2i(-8, 8)
+20:5/0/y_sort_origin = 12
 0:6/0 = 0
 1:6/0 = 0
 2:6/0 = 0
@@ -3337,6 +3342,9 @@ size = Vector2(51, 20)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_i47g0"]
 size = Vector2(89, 70)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8whxn"]
+size = Vector2(54, 53)
+
 [node name="SceneContext" type="Node2D"]
 script = ExtResource("1_fs66u")
 metadata/_custom_type_script = "uid://bdo31y3qhfdgo"
@@ -3543,5 +3551,9 @@ metadata/_custom_type_script = "uid://kk4o8o7n7foi"
 [node name="CollisionShape2D" type="CollisionShape2D" parent="NPCs/Intractable4"]
 position = Vector2(66.5, 23)
 shape = SubResource("RectangleShape2D_i47g0")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="NPCs/Intractable4"]
+position = Vector2(-24, 133.5)
+shape = SubResource("RectangleShape2D_8whxn")
 
 [node name="Exits" type="Node2D" parent="."]

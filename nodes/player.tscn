@@ -1,11 +1,35 @@
-[gd_scene load_steps=18 format=3 uid="uid://ciryltqrh061j"]
+[gd_scene load_steps=52 format=3 uid="uid://ciryltqrh061j"]
 
 [ext_resource type="Script" uid="uid://byldqhcmtriq5" path="res://scripts/player.gd" id="1_u63mc"]
 [ext_resource type="Resource" uid="uid://d0s1rsy5kr0ka" path="res://items/test_item.tres" id="2_7lbay"]
 [ext_resource type="Texture2D" uid="uid://xamcedu8ltrw" path="res://sprites/My_Character_001_idle.png" id="2_bms3g"]
+[ext_resource type="Texture2D" uid="uid://cuqi4e6wjenxb" path="res://sprites/the hero/the hero9.png" id="3_46y3y"]
 [ext_resource type="Texture2D" uid="uid://bfiontsoda1r7" path="res://sprites/My_Character_001_walk.png" id="3_me0cc"]
 [ext_resource type="PackedScene" uid="uid://5f87aiwrp2m3" path="res://nodes/inventory.tscn" id="4_hqdnm"]
 [ext_resource type="Script" path="res://addons/camera_shake.gd" id="5_2wrp4"]
+[ext_resource type="Texture2D" uid="uid://b1qxtt6hs872d" path="res://sprites/the hero/the hero1.png" id="8_ejohg"]
+[ext_resource type="Texture2D" uid="uid://c61rmlo3un4f8" path="res://sprites/the hero/the hero2.png" id="10_gggum"]
+[ext_resource type="Texture2D" uid="uid://d37ussre50g6m" path="res://sprites/the hero/the hero3.png" id="11_k5sjp"]
+[ext_resource type="Texture2D" uid="uid://04qars03jsmo" path="res://sprites/the hero/the hero4.png" id="12_ea43s"]
+[ext_resource type="Texture2D" uid="uid://quw5bfciox46" path="res://sprites/the hero/the hero5.png" id="13_ajyqs"]
+[ext_resource type="Texture2D" uid="uid://dqopgs1lnw1sn" path="res://sprites/the hero/the hero6.png" id="14_k5sjp"]
+[ext_resource type="Texture2D" uid="uid://csudi4iubafow" path="res://sprites/the hero/the hero7.png" id="15_54qb2"]
+[ext_resource type="Texture2D" uid="uid://dd0eji4t3bli3" path="res://sprites/the hero/the hero8.png" id="16_wl8ra"]
+[ext_resource type="Texture2D" uid="uid://co4jh61p2ljwe" path="res://sprites/the hero/the hero12.png" id="17_cepp0"]
+[ext_resource type="Texture2D" uid="uid://cyfbcg5v4bf22" path="res://sprites/the hero/the hero10.png" id="18_nxmdm"]
+[ext_resource type="Texture2D" uid="uid://c5yvqta0q4nr2" path="res://sprites/the hero/the hero11.png" id="19_wbqmi"]
+[ext_resource type="Texture2D" uid="uid://lihinieejixw" path="res://sprites/the hero/the hero13.png" id="20_7y217"]
+[ext_resource type="Texture2D" uid="uid://caomfhop30kxy" path="res://sprites/the hero/the hero19.png" id="20_r80xo"]
+[ext_resource type="Texture2D" uid="uid://bsjncfewoxw0r" path="res://sprites/the hero/the hero14.png" id="21_r80xo"]
+[ext_resource type="Texture2D" uid="uid://dom7y6hxalwcg" path="res://sprites/the hero/the hero15.png" id="22_2anje"]
+[ext_resource type="Texture2D" uid="uid://cbh7bncay6f7k" path="res://sprites/the hero/the hero17.png" id="23_lt25b"]
+[ext_resource type="Texture2D" uid="uid://d2fltxrw2pdj1" path="res://sprites/the hero/the hero18.png" id="24_rm88o"]
+[ext_resource type="Texture2D" uid="uid://1nayjpvnohcj" path="res://sprites/the hero/the hero20.png" id="25_80ai5"]
+[ext_resource type="Texture2D" uid="uid://76u16eljlxun" path="res://sprites/the hero/the hero21.png" id="26_vb3yq"]
+[ext_resource type="Texture2D" uid="uid://cf83hw0bgkdwp" path="res://sprites/the hero/the hero22.png" id="27_h7bmo"]
+[ext_resource type="Texture2D" uid="uid://xt4ipehlu0xe" path="res://sprites/the hero/the hero23.png" id="28_t2gu5"]
+[ext_resource type="Texture2D" uid="uid://cj870nrvcroxm" path="res://sprites/the hero/the hero24.png" id="29_fw64u"]
+[ext_resource type="Texture2D" uid="uid://b0mitqkxhwmx" path="res://sprites/the hero/the hero25.png" id="30_3pser"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_u63mc"]
 size = Vector2(2, 2)
@@ -278,6 +302,225 @@ _data = {
 &"walk_up": SubResource("Animation_2wrp4")
 }
 
+[sub_resource type="Animation" id="Animation_4n5g4"]
+resource_name = "idle_up"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("17_cepp0")]
+}
+
+[sub_resource type="Animation" id="Animation_5m3aa"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:region_rect")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Rect2(24, 147, 17, 29)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:texture")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("3_46y3y")]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite2D:texture:load_path")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": ["res://.godot/imported/the hero20.png-069a9bd9151066fc11bfe6bfb445768c.ctex"]
+}
+
+[sub_resource type="Animation" id="Animation_gggum"]
+resource_name = "idle_down"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("8_ejohg")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:region_rect")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Rect2(7, 6, 18, 22)]
+}
+
+[sub_resource type="Animation" id="Animation_k5sjp"]
+resource_name = "idle_left"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("20_7y217")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:region_rect")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Rect2(7, 6, 18, 22)]
+}
+
+[sub_resource type="Animation" id="Animation_5q1j8"]
+resource_name = "idle_right"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:region_rect")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Rect2(7, 6, 18, 22)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:texture:load_path")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": ["res://.godot/imported/the hero20.png-069a9bd9151066fc11bfe6bfb445768c.ctex"]
+}
+
+[sub_resource type="Animation" id="Animation_eeh73"]
+resource_name = "walk_down"
+length = 0.8
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.133333, 0.266667, 0.4, 0.533333, 0.666667),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [ExtResource("8_ejohg"), ExtResource("10_gggum"), ExtResource("11_k5sjp"), ExtResource("12_ea43s"), ExtResource("13_ajyqs"), ExtResource("14_k5sjp")]
+}
+
+[sub_resource type="Animation" id="Animation_h7dm3"]
+resource_name = "wal_up"
+length = 0.6
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [ExtResource("15_54qb2"), ExtResource("16_wl8ra"), ExtResource("17_cepp0"), ExtResource("18_nxmdm"), ExtResource("19_wbqmi"), ExtResource("17_cepp0")]
+}
+
+[sub_resource type="Animation" id="Animation_0a5oy"]
+resource_name = "walk_left"
+length = 0.6
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [ExtResource("20_r80xo"), ExtResource("21_r80xo"), ExtResource("22_2anje"), ExtResource("20_r80xo"), ExtResource("23_lt25b"), ExtResource("24_rm88o")]
+}
+
+[sub_resource type="Animation" id="Animation_n3uqo"]
+resource_name = "walk_right"
+length = 0.6
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [ExtResource("25_80ai5"), ExtResource("26_vb3yq"), ExtResource("27_h7bmo"), ExtResource("28_t2gu5"), ExtResource("29_fw64u"), ExtResource("30_3pser")]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_5m3aa"]
+_data = {
+&"RESET": SubResource("Animation_5m3aa"),
+&"idle_down": SubResource("Animation_gggum"),
+&"idle_left": SubResource("Animation_k5sjp"),
+&"idle_right": SubResource("Animation_5q1j8"),
+&"idle_up": SubResource("Animation_4n5g4"),
+&"wal_up": SubResource("Animation_h7dm3"),
+&"walk_down": SubResource("Animation_eeh73"),
+&"walk_left": SubResource("Animation_0a5oy"),
+&"walk_right": SubResource("Animation_n3uqo")
+}
+
 [node name="CharacterBody2D" type="CharacterBody2D"]
 y_sort_enabled = true
 script = ExtResource("1_u63mc")
@@ -286,10 +529,9 @@ inventory = [ExtResource("2_7lbay")]
 [node name="Sprite2D" type="Sprite2D" parent="."]
 y_sort_enabled = true
 position = Vector2(0, 2)
-texture = ExtResource("2_bms3g")
+texture = ExtResource("3_46y3y")
 offset = Vector2(0, -14)
-region_enabled = true
-region_rect = Rect2(23, 19, 17, 29)
+region_rect = Rect2(24, 147, 17, 29)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("RectangleShape2D_u63mc")
@@ -325,8 +567,6 @@ libraries = {
 }
 autoplay = "idle_up"
 
-[node name="AnimationPlayer2" type="AnimationPlayer" parent="."]
-
 [node name="NavigationAgent2D" type="NavigationAgent2D" parent="."]
 path_desired_distance = 6.0
 target_desired_distance = 6.0
@@ -335,6 +575,11 @@ path_postprocessing = 1
 [node name="NavigationObstacle2D" type="NavigationObstacle2D" parent="."]
 radius = 8.0
 avoidance_layers = 2
+
+[node name="AnimationPlayer2" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_5m3aa")
+}
 
 [connection signal="item_activated" from="Camera2D/Control/NinePatchRect/ItemList" to="." method="_on_item_list_item_activated"]
 

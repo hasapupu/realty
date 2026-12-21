@@ -14,7 +14,11 @@ var saved_post_process_chain:Node
 var battle_post_process_chain_path:String = "res://nodes/battle_pp_chain.tscn"
 
 func _ready():
-	var savefile:MainSave = MainSave.new()
+	var savefile : MainSave
+	if ResourceLoader.exists("user://everything.tres"):
+		savefile = ResourceLoader.load("user://everything.tres")
+	else:
+		savefile = MainSave.new()
 	#print(MainSave.new())
 	def_scene_path = savefile.scene_path
 	def_mus_path = savefile.mus_path
@@ -28,6 +32,7 @@ func _ready():
 	player.inventory = savefile.player_inventory
 	curr_room.get_node("YSort").add_child(player)
 	player.position = savefile.player_pos
+	player.is_on_upper_layer = savefile.is_on_upper_layer
 	player.camera.reset_smoothing()
 	for i in curr_room.get_node("Exits").get_children():
 		i.connect("player_entered",load_overworld_room)

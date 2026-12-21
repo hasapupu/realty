@@ -23,6 +23,7 @@ var naving := false:
 		naving = value
 var nav_dir := Vector2.ZERO
 var look_dir : Vector2
+var is_on_upper_layer:=false
 
 signal finished_naving
 
@@ -49,6 +50,11 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
+	if is_on_upper_layer:
+		anim = $AnimationPlayer2
+	else:
+		anim = $AnimationPlayer
+	$Sprite2D.region_enabled = !is_on_upper_layer
 	inventory_node.set_process(inventory_node.visible)
 	if in_cuts or active:
 		raycast.enabled = false

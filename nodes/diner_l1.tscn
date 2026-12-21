@@ -3543,3 +3543,5 @@ metadata/_custom_type_script = "uid://kk4o8o7n7foi"
 [node name="CollisionShape2D" type="CollisionShape2D" parent="NPCs/Intractable4"]
 position = Vector2(66.5, 23)
 shape = SubResource("RectangleShape2D_i47g0")
+
+[node name="Exits" type="Node2D" parent="."]

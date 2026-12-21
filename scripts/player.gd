@@ -9,7 +9,7 @@ class_name Player extends CharacterBody2D
 var npc: Intractable
 var active: bool = false #NOT OBVIOUS MEANING, IRONICALLY MEANS "CUTSCENE IS ACTIVE", SO PLAYER IS INACTIVE!!!!
 @onready var anim:AnimationPlayer = $AnimationPlayer
-var idle_dir : String = "idle"
+var idle_dir : String = "idle_down"
 @export var inventory := []
 @onready var inventory_node: Control = $Camera2D/Control
 @onready var curr_item:Item
@@ -23,7 +23,15 @@ var naving := false:
 		naving = value
 var nav_dir := Vector2.ZERO
 var look_dir : Vector2
-var is_on_upper_layer:=false
+var is_on_upper_layer:=false:
+	set(value):
+		anim.stop()
+		if(value):
+			anim = $AnimationPlayer2
+		else:
+			anim = $AnimationPlayer
+		is_on_upper_layer = value
+		$Sprite2D.region_enabled = !is_on_upper_layer
 
 signal finished_naving
 
@@ -48,13 +56,7 @@ var in_cuts := false #USE ONLY WHEN PLAYER IS BEING ANIMATED IN CUTSCENE, FOR CH
 func _ready() -> void:
 	inventory_node.visible = false
 
-
 func _process(delta: float) -> void:
-	if is_on_upper_layer:
-		anim = $AnimationPlayer2
-	else:
-		anim = $AnimationPlayer
-	$Sprite2D.region_enabled = !is_on_upper_layer
 	inventory_node.set_process(inventory_node.visible)
 	if in_cuts or active:
 		raycast.enabled = false
@@ -79,7 +81,7 @@ func _process(delta: float) -> void:
 				idle_dir = "idle_up"
 			else:
 				anim.play("walk_down")
-				idle_dir = "idle"
+				idle_dir = "idle_down"
 	if inventory_node.visible == true:
 		if Input.is_action_just_pressed("ui_cancel"):
 			active = false

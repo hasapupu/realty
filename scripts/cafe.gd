@@ -16,9 +16,12 @@ var tw:Tween
 var te:Tween
 var curr_sound := 1.0
 @onready var spoopy:Node2D = $YSort/Node2D
+@onready var scissors: Sprite2D = $YSort/Sprite2D14
 
 func _ready():
 	set_default_balloon("res://nodes/balloon_ow.tscn")
+	if local_save.flags.has("scissors"):
+		scissors.visible = false
 	if local_save.flags.has("poster") and local_save.flags["poster"]:
 		hide_poster()
 	if local_save.flags.has("obstacle"):
@@ -131,3 +134,6 @@ func load_battle():
 
 func laugh():
 	spoopy.get_node("AnimationPlayer").play("laugh")
+
+func hide_scissors():
+	scissors.visible = false

@@ -294,9 +294,9 @@ func kill_player():
 	#print("aaaaaaa")
 	await get_tree().create_timer(1).timeout
 	if enemy.enemy_name.to_lower() == "malice":
-		print("malichey")
+		#print("malichey")
 		var savefile:MainSave = MainSave.new()
-		savefile.mus_path = "res://audio/music/The layer above.ogg"
+		savefile.mus_path = "res://audio/music/shop ow.wav"
 		savefile.scene_path = "res://nodes/diner_l1.tscn"
 		savefile.is_on_upper_layer = true
 		ResourceSaver.save(savefile,"user://everything.tres")

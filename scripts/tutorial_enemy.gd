@@ -5,3 +5,4 @@ func _ready() -> void:
 
 func check():
 	bs.write("It has awakened. The eternal struggle continues.")
+	bs.reset_panel()

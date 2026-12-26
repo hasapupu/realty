@@ -1,4 +1,4 @@
-[gd_scene load_steps=83 format=4 uid="uid://ygrx4347wq1c"]
+[gd_scene load_steps=84 format=4 uid="uid://ygrx4347wq1c"]
 
 [ext_resource type="Script" uid="uid://bsphwdskiix6s" path="res://scripts/cafe.gd" id="1_cs2r0"]
 [ext_resource type="Texture2D" uid="uid://ju4xkdkcdqd1" path="res://sprites/Bedroom Asset Pack 001.png" id="1_qaqna"]
@@ -28,6 +28,7 @@
 [ext_resource type="Script" uid="uid://bfetnocwpi4i3" path="res://scripts/overworld_room.gd" id="22_cs2r0"]
 [ext_resource type="Script" uid="uid://d2ly0kebqjv34" path="res://scripts/battle_loader.gd" id="23_gidk0"]
 [ext_resource type="Shader" uid="uid://1nt3l1jmhcgp" path="res://scripts/blackandwhite.gdshader" id="25_8gerx"]
+[ext_resource type="Texture2D" uid="uid://cvedacg0u6e2n" path="res://sprites/scissors.png" id="27_qqkrc"]
 [ext_resource type="Shader" uid="uid://djrefvoj1mpo2" path="res://shaders/vignette.gdshader" id="29_gpfdi"]
 [ext_resource type="Shader" uid="uid://bu1dkygyelfun" path="res://shaders/tilt-shift.gdshader" id="30_qqkrc"]
 [ext_resource type="Shader" uid="uid://cx0tmi3qqd50a" path="res://shaders/chromatic-aberation.gdshader" id="31_ovc6u"]
@@ -2008,6 +2009,13 @@ position = Vector2(130, 15)
 visible = false
 y_sort_enabled = true
 position = Vector2(92, 81)
+
+[node name="Sprite2D14" type="Sprite2D" parent="YSort"]
+y_sort_enabled = true
+position = Vector2(-120, 89)
+rotation = 1.57033
+texture = ExtResource("27_qqkrc")
+offset = Vector2(-18.119, 0.0356674)
 
 [node name="NPCs" type="Node2D" parent="."]
 

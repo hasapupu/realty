@@ -7,6 +7,7 @@ if CurrScene.has_received_scissors == false:
 		I take away the scissors.
 		Defused kid: Aw man.
 		$> CurrScene.has_received_scissors = true
+		do hide_scissors()
 		$> local_save.flags["scissors"] = true
 		do add_item("res://items/scissors.tres")
 	- Endanger child

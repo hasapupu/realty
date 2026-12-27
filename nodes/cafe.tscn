@@ -2008,7 +2008,7 @@ position = Vector2(130, 15)
 [node name="Node2D" parent="YSort" instance=ExtResource("21_xb318")]
 visible = false
 y_sort_enabled = true
-position = Vector2(92, 81)
+position = Vector2(148, 164)
 
 [node name="Sprite2D14" type="Sprite2D" parent="YSort"]
 y_sort_enabled = true
